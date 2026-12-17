@@ -52,6 +52,18 @@
 
 提交为单行中文摘要（如 "知识库文件上传完成"、"rbac 模块基础功能完成"）。分支命名 `Feat_xxx`；PR 流程：Fork → 功能分支 → 提交 → 创建 PR。
 
+### 产物审查与提交流程（review-commit-push）
+
+**所有生成的产物（代码、文档等）在提交前必须经过审查。** 输入命令 `/review-commit-push` 即依次执行以下三步：
+
+1. **并行审查**：对当前未提交改动（`git status` / `git diff`）并行启动两个子智能体：
+   - `ai-review-agent`（AI-Review-Agent，见 [.claude/agents/ai-review-agent.md](.claude/agents/ai-review-agent.md)）—— 独立 AI 视角「帮我审查一遍」：正确性 / Bug / 安全 / 规范 / 完整性。
+   - `my-review-agent`（My-Review-Agent，见 [.claude/agents/my-review-agent.md](.claude/agents/my-review-agent.md)）—— 作者自查视角「我自己审查一遍」：需求符合度 / 遗漏 / 关联文件同步 / 自洽性 / 验证。
+2. **本地提交**：两个子智能体均通过（无阻断性问题）后执行 `git add -A` 并提交；**commit 消息由用户指定**。
+3. **推送远程**：`git push github <当前分支>`。远程 `github` 指向 GitHub；`origin` 为 Gitee，勿误推。
+
+命令定义见 [.claude/commands/review-commit-push.md](.claude/commands/review-commit-push.md)。若任一子智能体发现问题，先修复再重新审查，不进入提交。
+
 ### 环境与配置
 
 - 复制 `.env.example` → `.env`；设置经 `BaseSettings` 加载，`core/config.py:get_settings()` 为 `lru_cache` 单例
