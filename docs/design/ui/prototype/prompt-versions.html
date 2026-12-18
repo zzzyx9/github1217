@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="prompt-versions" data-required-perm="prompt:list">
   <div class="app-shell">
@@ -81,7 +82,7 @@
                 <button type="button" class="btn btn-warn btn-sm" data-perm="prompt:rollback" data-confirm="回滚后，当前模板内容将恢复为 v2.3 的内容并生成一条回滚记录。" data-confirm-title="回滚到 v2.3" data-confirm-text="确认回滚"><span data-icon="rotate-ccw" data-icon-class="icon-sm"></span>回滚到此版本</button>
               </div>
               <div class="panel-body">
-                <div class="code-block" style="max-height:330px;overflow:auto">你是一名专业、耐心的客服顾问，代表 {{company}} 为用户提供服务。
+                <div class="code-block code-block-scroll">你是一名专业、耐心的客服顾问，代表 {{company}} 为用户提供服务。
 
 ## 角色与语气
 - 使用礼貌、简洁的中文回答，避免使用内部术语
@@ -106,7 +107,7 @@
                 <div class="diff-row"><span class="d-key">变量</span><span class="diff-old">3 个变量</span><span class="diff-new">新增 {{policy_version}}</span></div>
                 <div class="diff-row"><span class="d-key">兜底策略</span><span class="diff-old">直接回答「不知道」</span><span class="diff-new">明确说明并引导转人工</span></div>
                 <div class="diff-row"><span class="d-key">输出格式</span><span class="diff-old">步骤不超过 7 条</span><span class="diff-new">步骤不超过 5 条</span></div>
-                <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>版本快照不可修改；如需调整请发布新版本，回滚操作会记录到审计日志。</span></div>
+                <div class="callout mt-12"><span data-icon="info"></span><span>版本快照不可修改；如需调整请发布新版本，回滚操作会记录到审计日志。</span></div>
               </div>
             </section>
           </aside>

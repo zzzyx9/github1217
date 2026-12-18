@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="models" data-required-perm="model:list">
   <div class="app-shell">
@@ -26,9 +27,9 @@
           </div>
         </div>
 
-        <nav class="subnav" aria-label="模型管理视图" style="margin-bottom:14px">
-          <a class="is-active" href="models.html"><span data-icon="cpu" data-icon-class="icon-sm" style="display:inline-flex"></span>模型列表</a>
-          <a href="providers.html"><span data-icon="plug" data-icon-class="icon-sm" style="display:inline-flex"></span>模型供应商</a>
+        <nav class="subnav" aria-label="模型管理视图">
+          <a class="is-active" href="models.html"><span class="inline-flex" data-icon="cpu" data-icon-class="icon-sm"></span>模型列表</a>
+          <a href="providers.html"><span class="inline-flex" data-icon="plug" data-icon-class="icon-sm"></span>模型供应商</a>
         </nav>
 
         <section class="panel" data-list-scope>
@@ -38,7 +39,7 @@
               <input class="input" type="search" placeholder="搜索模型名称、模型 ID 或供应商" data-list-search aria-label="搜索模型">
             </div>
             <span class="spacer"></span>
-            <span class="muted" style="font-size:12px">共 6 个模型 · 5 个可用 · 1 个默认</span>
+            <span class="muted fs-12">共 6 个模型 · 5 个可用 · 1 个默认</span>
           </div>
           <div class="table-wrap">
             <table class="table">

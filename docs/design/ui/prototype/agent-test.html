@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="agent-test" data-required-perm="agent:list">
   <div class="app-shell">
@@ -34,13 +35,13 @@
         <div class="agent-context">
           <span class="entity">
             <span class="tile"><span data-icon="message"></span></span>
-            <span><span class="cell-main" style="font-size:13px">智能客服 Agent</span><span class="cell-sub" style="margin-left:8px">对话型</span></span>
+            <span><span class="cell-main fs-13">智能客服 Agent</span><span class="cell-sub ml-8">对话型</span></span>
           </span>
           <span class="ctx-sep"></span>
-          <span class="row muted" style="font-size:12.5px"><span data-icon="cpu" data-icon-class="icon-sm"></span>GPT-4o</span>
-          <span class="row muted" style="font-size:12.5px"><span data-icon="database" data-icon-class="icon-sm"></span>2 个知识库</span>
-          <span class="row muted" style="font-size:12.5px"><span data-icon="wrench" data-icon-class="icon-sm"></span>2 个工具</span>
-          <span class="spacer" style="flex:1"></span>
+          <span class="row muted fs-12-5"><span data-icon="cpu" data-icon-class="icon-sm"></span>GPT-4o</span>
+          <span class="row muted fs-12-5"><span data-icon="database" data-icon-class="icon-sm"></span>2 个知识库</span>
+          <span class="row muted fs-12-5"><span data-icon="wrench" data-icon-class="icon-sm"></span>2 个工具</span>
+          <span class="spacer flex-1"></span>
           <span class="badge badge-info"><i class="dot"></i>测试环境 · 不影响线上统计</span>
         </div>
 
@@ -77,14 +78,14 @@
               </div>
             </div>
             <div class="chat-composer">
-              <div class="row-wrap" style="margin-bottom:8px">
+              <div class="row-wrap mb-8">
                 <button type="button" class="chip" data-quick-question="发票怎么开具？">发票怎么开具？</button>
                 <button type="button" class="chip" data-quick-question="帮我查一下工单 #TK-20261218-042 的状态">查询工单状态</button>
                 <button type="button" class="chip" data-quick-question="转人工客服">转人工客服</button>
               </div>
               <form id="chat-form" class="input-row">
                 <textarea id="chat-input" placeholder="输入测试问题，例如：退款多久到账？" aria-label="输入测试问题"></textarea>
-                <button type="submit" class="btn btn-primary" style="height:42px"><span data-icon="send"></span>发送</button>
+                <button type="submit" class="btn btn-primary btn-tall"><span data-icon="send"></span>发送</button>
               </form>
               <div class="composer-foot">
                 <span>模型回复由 Mock 数据模拟，仅用于原型演示</span>
@@ -97,7 +98,7 @@
             <section class="panel">
               <div class="panel-head"><div class="panel-title"><span data-icon="activity"></span>本次调用</div><span class="badge badge-success">成功</span></div>
               <div class="panel-body">
-                <dl class="kv" style="grid-template-columns:86px 1fr;font-size:12.5px">
+                <dl class="kv kv-cols-86 kv-sm">
                   <dt>模型</dt><dd>GPT-4o</dd>
                   <dt>总延迟</dt><dd class="num">1.32 s</dd>
                   <dt>首字延迟</dt><dd class="num">420 ms</dd>
@@ -111,7 +112,7 @@
 
             <section class="panel">
               <div class="panel-head"><div class="panel-title"><span data-icon="git-branch"></span>调试信息</div></div>
-              <div class="panel-body" style="padding-top:8px">
+              <div class="panel-body pt-8">
                 <div class="debug-step">
                   <i class="debug-dot teal"></i>
                   <div class="debug-main"><div class="debug-title">向量 + 关键词混合检索</div><div class="debug-desc">《客服问答库》命中 3 段，最高相似度 0.92</div></div>

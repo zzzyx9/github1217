@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="conversation-detail" data-required-perm="conversation:detail">
   <div class="app-shell">
@@ -34,7 +35,7 @@
           <section class="panel">
             <div class="panel-head">
               <div><div class="panel-title"><span data-icon="message"></span>对话记录</div><div class="panel-sub">共 5 轮 · 展示最近 4 轮</div></div>
-              <span class="row"><span class="muted" style="font-size:12px">用户满意度</span><span class="score-stars" aria-label="5 星"><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span></span></span>
+              <span class="row"><span class="muted fs-12">用户满意度</span><span class="score-stars" aria-label="5 星"><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span></span></span>
             </div>
             <div class="panel-body">
               <div class="chat-thread">
@@ -93,9 +94,9 @@
                 <div data-render="traceSteps"></div>
                 <div class="divider"></div>
                 <div id="trace-detail">
-                  <div class="row-between" style="margin-bottom:8px"><span class="cell-main">知识库检索</span><span class="badge badge-info">86 ms</span></div>
-                  <div class="debug-desc" style="margin-bottom:8px">命中《客服问答库》3 个分段，最高相似度 0.92</div>
-                  <div class="kv" style="grid-template-columns:80px 1fr;font-size:12px"><dt>步骤标识</dt><dd class="mono">retrieval</dd><dt>Token 数</dt><dd class="num">642</dd></div>
+                  <div class="row-between mb-8"><span class="cell-main">知识库检索</span><span class="badge badge-info">86 ms</span></div>
+                  <div class="debug-desc mb-8">命中《客服问答库》3 个分段，最高相似度 0.92</div>
+                  <div class="kv kv-cols-80 kv-xs"><dt>步骤标识</dt><dd class="mono">retrieval</dd><dt>Token 数</dt><dd class="num">642</dd></div>
                 </div>
               </div>
             </section>
@@ -103,21 +104,21 @@
             <section class="panel">
               <div class="panel-head"><div><div class="panel-title"><span data-icon="star"></span>标注与评价</div><div class="panel-sub">用于效果评估与问题复盘</div></div></div>
               <div class="panel-body">
-                <div class="row-between" style="margin-bottom:10px">
+                <div class="row-between mb-10">
                   <span class="label">满意度评分</span>
-                  <span class="score-stars" style="font-size:0"><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span></span>
+                  <span class="score-stars score-stars-tight"><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span><span data-icon="star" data-icon-class="is-on"></span></span>
                 </div>
-                <div class="row-wrap" style="margin-bottom:10px">
+                <div class="row-wrap mb-10">
                   <span class="tag">售后</span>
                   <span class="tag">退款</span>
                   <span class="tag">政策咨询</span>
-                  <button type="button" class="tag" data-toast="添加标注标签（原型演示）" style="border:1px dashed var(--line-strong);background:#fff">+ 添加标签</button>
+                  <button type="button" class="tag tag-add" data-toast="添加标注标签（原型演示）">+ 添加标签</button>
                 </div>
                 <div class="field">
                   <label class="label" for="conv-note">备注</label>
                   <textarea class="textarea" id="conv-note" rows="3" placeholder="记录回答质量、遗漏点或改进建议">回答准确，引用了最新退换货政策并主动给出工单状态，用户体验良好。</textarea>
                 </div>
-                <button type="button" class="btn btn-primary btn-block" style="margin-top:12px" data-perm="conversation:annotate" data-toast="标注已保存（原型演示）" data-tone="success"><span data-icon="save"></span>保存标注</button>
+                <button type="button" class="btn btn-primary btn-block mt-12" data-perm="conversation:annotate" data-toast="标注已保存（原型演示）" data-tone="success"><span data-icon="save"></span>保存标注</button>
               </div>
             </section>
           </aside>

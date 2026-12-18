@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="agent-detail" data-required-perm="agent:list">
   <div class="app-shell">
@@ -60,10 +61,10 @@
               </div>
               <div class="panel-body">
                 <div class="grid grid-4">
-                  <div><div class="cell-sub">Temperature</div><div class="stat-value" style="font-size:20px">0.7</div></div>
-                  <div><div class="cell-sub">Max Tokens</div><div class="stat-value" style="font-size:20px">2048</div></div>
-                  <div><div class="cell-sub">Top P</div><div class="stat-value" style="font-size:20px">1.0</div></div>
-                  <div><div class="cell-sub">超时时间</div><div class="stat-value" style="font-size:20px">30<small>s</small></div></div>
+                  <div><div class="cell-sub">Temperature</div><div class="stat-value fs-20">0.7</div></div>
+                  <div><div class="cell-sub">Max Tokens</div><div class="stat-value fs-20">2048</div></div>
+                  <div><div class="cell-sub">Top P</div><div class="stat-value fs-20">1.0</div></div>
+                  <div><div class="cell-sub">超时时间</div><div class="stat-value fs-20">30<small>s</small></div></div>
                 </div>
               </div>
             </section>
@@ -71,7 +72,7 @@
             <section class="panel">
               <div class="panel-head">
                 <div><div class="panel-title"><span data-icon="file-text"></span>System Prompt</div><div class="panel-sub">关联模板：客服对话模板 v2.3</div></div>
-                <a class="link" href="prompt-create.html" style="font-size:12px">查看模板</a>
+                <a class="link fs-12" href="prompt-create.html">查看模板</a>
               </div>
               <div class="panel-body">
                 <div class="code-block">你是一名专业、耐心的客服顾问，代表辰光科技有限公司为用户提供服务。
@@ -93,26 +94,26 @@
               <div class="panel-body">
                 <div class="grid grid-2">
                   <div>
-                    <div class="label" style="margin-bottom:8px">知识库（2）</div>
+                    <div class="label mb-8">知识库（2）</div>
                     <div class="stack-sm">
-                      <div class="list-row" style="padding:9px 10px;border:1px solid var(--line);border-radius:9px">
+                      <div class="list-row list-row-boxed-lg">
                         <span class="tile tile-teal"><span data-icon="message"></span></span>
                         <div class="list-main"><div class="list-title">客服问答库</div><div class="list-sub">1,567 分段 · 混合检索</div></div>
                       </div>
-                      <div class="list-row" style="padding:9px 10px;border:1px solid var(--line);border-radius:9px">
+                      <div class="list-row list-row-boxed-lg">
                         <span class="tile"><span data-icon="book"></span></span>
                         <div class="list-main"><div class="list-title">产品文档知识库</div><div class="list-sub">3,420 分段 · 混合检索</div></div>
                       </div>
                     </div>
                   </div>
                   <div>
-                    <div class="label" style="margin-bottom:8px">工具（2）</div>
+                    <div class="label mb-8">工具（2）</div>
                     <div class="stack-sm">
-                      <div class="list-row" style="padding:9px 10px;border:1px solid var(--line);border-radius:9px">
+                      <div class="list-row list-row-boxed-lg">
                         <span class="tile tile-cyan"><span data-icon="inbox"></span></span>
                         <div class="list-main"><div class="list-title">工单创建</div><div class="list-sub">HTTP API · 已启用</div></div>
                       </div>
-                      <div class="list-row" style="padding:9px 10px;border:1px solid var(--line);border-radius:9px">
+                      <div class="list-row list-row-boxed-lg">
                         <span class="tile tile-cyan"><span data-icon="search"></span></span>
                         <div class="list-main"><div class="list-title">订单查询</div><div class="list-sub">HTTP API · 已启用</div></div>
                       </div>
@@ -127,19 +128,19 @@
             <section class="panel panel-accent">
               <div class="panel-head">
                 <div><div class="panel-title"><span data-icon="activity"></span>运行指标</div><div class="panel-sub">近 7 天</div></div>
-                <a class="link" href="agent-monitor.html" style="font-size:12px">详细监控</a>
+                <a class="link fs-12" href="agent-monitor.html">详细监控</a>
               </div>
               <div class="panel-body">
-                <div class="row-between" style="margin-bottom:10px">
+                <div class="row-between mb-10">
                   <div><div class="cell-sub">7 日调用量</div><div class="stat-value">12,847</div></div>
                   <span class="delta up"><span data-icon="trend-up" data-icon-class="icon-sm"></span>12.5%</span>
                 </div>
                 <div class="chart-box" data-chart="agentSuccessTrend"></div>
                 <div class="divider"></div>
                 <div class="row-between">
-                  <div><div class="cell-sub">成功率</div><div class="stat-value" style="font-size:19px">98.5%</div></div>
-                  <div><div class="cell-sub">平均延迟</div><div class="stat-value" style="font-size:19px">1.2<small>s</small></div></div>
-                  <div><div class="cell-sub">费用</div><div class="stat-value" style="font-size:19px">¥456.78</div></div>
+                  <div><div class="cell-sub">成功率</div><div class="stat-value fs-19">98.5%</div></div>
+                  <div><div class="cell-sub">平均延迟</div><div class="stat-value fs-19">1.2<small>s</small></div></div>
+                  <div><div class="cell-sub">费用</div><div class="stat-value fs-19">¥456.78</div></div>
                 </div>
               </div>
             </section>
@@ -147,22 +148,22 @@
             <section class="panel">
               <div class="panel-head"><div class="panel-title"><span data-icon="git-branch"></span>当前版本</div></div>
               <div class="panel-body">
-                <dl class="kv" style="grid-template-columns:76px 1fr;font-size:12.5px">
+                <dl class="kv kv-cols-76 kv-sm">
                   <dt>版本号</dt><dd><span class="badge badge-outline">v1.2</span></dd>
                   <dt>发布日期</dt><dd>2026-12-18 14:30</dd>
                   <dt>发布人</dt><dd>admin</dd>
                   <dt>变更说明</dt><dd>优化售后场景回答策略，新增工单查询工具与转人工兜底话术。</dd>
                 </dl>
-                <a class="btn btn-ghost btn-block" href="agent-versions.html" style="margin-top:12px"><span data-icon="git-branch"></span>查看全部版本</a>
+                <a class="btn btn-ghost btn-block mt-12" href="agent-versions.html"><span data-icon="git-branch"></span>查看全部版本</a>
               </div>
             </section>
 
             <section class="panel">
               <div class="panel-head"><div class="panel-title"><span data-icon="sparkles"></span>快捷操作</div></div>
               <div class="panel-body stack-sm">
-                <a class="btn btn-ghost btn-block" style="justify-content:flex-start" href="agent-test.html"><span data-icon="play"></span>在线调试对话</a>
-                <a class="btn btn-ghost btn-block" style="justify-content:flex-start" href="conversations.html"><span data-icon="message"></span>查看对话记录</a>
-                <button type="button" class="btn btn-ghost btn-block" style="justify-content:flex-start" data-toast="已停用 Agent（原型演示）"><span data-icon="pause"></span>停用 Agent</button>
+                <a class="btn btn-ghost btn-block justify-start" href="agent-test.html"><span data-icon="play"></span>在线调试对话</a>
+                <a class="btn btn-ghost btn-block justify-start" href="conversations.html"><span data-icon="message"></span>查看对话记录</a>
+                <button type="button" class="btn btn-ghost btn-block justify-start" data-toast="已停用 Agent（原型演示）"><span data-icon="pause"></span>停用 Agent</button>
               </div>
             </section>
           </aside>

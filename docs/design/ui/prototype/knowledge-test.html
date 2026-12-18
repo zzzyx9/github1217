@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="knowledge-test" data-required-perm="knowledge:list">
   <div class="app-shell">
@@ -37,9 +38,9 @@
           <a class="tab is-active" href="knowledge-test.html">检索测试</a>
         </nav>
 
-        <section class="panel" style="margin-bottom:14px">
+        <section class="panel mb-14">
           <div class="panel-body">
-            <div class="row-between" style="margin-bottom:10px">
+            <div class="row-between mb-10">
               <div><div class="panel-title"><span data-icon="search"></span>查询文本</div><div class="panel-sub">模拟 Agent 调用知识库时的用户问题</div></div>
               <div class="row-wrap">
                 <button type="button" class="chip" data-toast="已填入示例问题">示例：如何排查接口 401？</button>
@@ -55,8 +56,8 @@
         <div class="grid grid-main-side">
           <div class="stack">
             <div class="row-between">
-              <div class="row"><span class="panel-title" style="font-size:14px">命中结果</span><span class="badge badge-info">3 个分段</span></div>
-              <span class="muted" style="font-size:12px">按相似度降序 · 检索耗时 86 ms</span>
+              <div class="row"><span class="panel-title fs-14">命中结果</span><span class="badge badge-info">3 个分段</span></div>
+              <span class="muted fs-12">按相似度降序 · 检索耗时 86 ms</span>
             </div>
             <div class="stack" data-render="retrievalResults"></div>
           </div>
@@ -65,20 +66,20 @@
             <section class="panel">
               <div class="panel-head"><div class="panel-title"><span data-icon="sliders"></span>检索参数</div></div>
               <div class="panel-body">
-                <dl class="kv" style="grid-template-columns:86px 1fr;font-size:12.5px">
+                <dl class="kv kv-cols-86 kv-sm">
                   <dt>检索策略</dt><dd>混合检索（hybrid）</dd>
                   <dt>召回数量</dt><dd class="num">top_k = 5</dd>
                   <dt>相似度阈值</dt><dd class="num">0.70</dd>
                   <dt>Rerank</dt><dd>未启用</dd>
                   <dt>Embedding</dt><dd class="mono">text-embedding-3-large</dd>
                 </dl>
-                <a class="btn btn-ghost btn-block btn-sm" href="knowledge-create.html?mode=edit" style="margin-top:12px"><span data-icon="edit"></span>调整检索策略</a>
+                <a class="btn btn-ghost btn-block btn-sm mt-12" href="knowledge-create.html?mode=edit"><span data-icon="edit"></span>调整检索策略</a>
               </div>
             </section>
 
             <section class="panel">
               <div class="panel-head"><div class="panel-title"><span data-icon="clock"></span>历史查询</div></div>
-              <div class="panel-body" style="padding-top:6px">
+              <div class="panel-body pt-6">
                 <div class="debug-step">
                   <i class="debug-dot teal"></i>
                   <div class="debug-main"><div class="debug-title">权限码如何校验？</div><div class="debug-desc">命中 3 段 · 最高 0.92 · 14:42</div></div>

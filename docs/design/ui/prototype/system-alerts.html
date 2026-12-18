@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="system-alerts" data-required-perm="system:alerts">
   <div class="app-shell">
@@ -25,7 +26,7 @@
           </div>
         </div>
 
-        <div class="stat-grid" style="margin-bottom:14px">
+        <div class="stat-grid mb-14">
           <div class="stat-card">
             <div class="stat-top"><span class="stat-label">启用规则</span><span class="stat-icon" data-icon="bell"></span></div>
             <div class="stat-value">4<small>/ 5</small></div>
@@ -43,7 +44,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-top"><span class="stat-label">通知渠道</span><span class="stat-icon" data-icon="mail"></span></div>
-            <div class="stat-value" style="font-size:19px">邮件 · 钉钉 · 站内信</div>
+            <div class="stat-value fs-19">邮件 · 钉钉 · 站内信</div>
             <div class="stat-foot"><span>可在系统配置中维护 SMTP 与 Webhook</span></div>
           </div>
         </div>
@@ -53,7 +54,7 @@
             <div><div class="panel-title"><span data-icon="bell"></span>规则列表</div><div class="panel-sub">规则按「指标 操作符 阈值 持续时长」判定，触发后进入冷却期避免重复通知</div></div>
             <div class="search-field">
               <span data-icon="search"></span>
-              <input class="input input-sm" type="search" placeholder="搜索规则名称或指标" data-list-search aria-label="搜索告警规则" style="width:210px">
+              <input class="input input-sm w-210" type="search" placeholder="搜索规则名称或指标" data-list-search aria-label="搜索告警规则">
             </div>
           </div>
           <div data-render="alertRulesList"></div>

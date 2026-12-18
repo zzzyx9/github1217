@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="tool-detail" data-required-perm="tool:list">
   <div class="app-shell">
@@ -38,10 +39,10 @@
             <section class="panel">
               <div class="panel-body">
                 <div class="grid grid-4">
-                  <div><div class="cell-sub">7 日调用次数</div><div class="stat-value">15,678</div><div class="cell-sub" style="margin-top:4px"><span class="delta up">8.4%</span> 较上周</div></div>
-                  <div><div class="cell-sub">成功率</div><div class="stat-value">99.2<small>%</small></div><div class="cell-sub" style="margin-top:4px">失败 124 次</div></div>
-                  <div><div class="cell-sub">平均延迟</div><div class="stat-value">320<small>ms</small></div><div class="cell-sub" style="margin-top:4px">P95 680 ms</div></div>
-                  <div><div class="cell-sub">关联 Agent</div><div class="stat-value">2</div><div class="cell-sub" style="margin-top:4px">智能客服 / 行程助手</div></div>
+                  <div><div class="cell-sub">7 日调用次数</div><div class="stat-value">15,678</div><div class="cell-sub mt-4"><span class="delta up">8.4%</span> 较上周</div></div>
+                  <div><div class="cell-sub">成功率</div><div class="stat-value">99.2<small>%</small></div><div class="cell-sub mt-4">失败 124 次</div></div>
+                  <div><div class="cell-sub">平均延迟</div><div class="stat-value">320<small>ms</small></div><div class="cell-sub mt-4">P95 680 ms</div></div>
+                  <div><div class="cell-sub">关联 Agent</div><div class="stat-value">2</div><div class="cell-sub mt-4">智能客服 / 行程助手</div></div>
                 </div>
               </div>
             </section>
@@ -57,7 +58,7 @@
                   <dt>失败重试</dt><dd>开启 · 最多 2 次，指数退避</dd>
                 </dl>
                 <div class="divider"></div>
-                <div class="label" style="margin-bottom:6px">请求头</div>
+                <div class="label mb-6">请求头</div>
                 <div class="code-block">Authorization: Bearer {{secrets.weather_key}}
 Content-Type: application/json
 X-Request-Source: chenguang-agent</div>
@@ -100,9 +101,9 @@ X-Request-Source: chenguang-agent</div>
   "date": "2026-12-18"
 }</textarea>
                 </div>
-                <button type="button" class="btn btn-primary btn-block" id="tool-run" style="margin-top:10px"><span data-icon="play"></span>执行测试</button>
+                <button type="button" class="btn btn-primary btn-block mt-10" id="tool-run"><span data-icon="play"></span>执行测试</button>
                 <div class="divider"></div>
-                <div class="label" style="margin-bottom:6px">返回结果</div>
+                <div class="label mb-6">返回结果</div>
                 <div class="code-block dark" id="tool-output"><span class="code-dim">// HTTP 200 · 320 ms</span>
 {
   <span class="code-key">"city"</span>: <span class="code-str">"上海"</span>,
@@ -117,11 +118,11 @@ X-Request-Source: chenguang-agent</div>
             <section class="panel">
               <div class="panel-head"><div class="panel-title"><span data-icon="bot"></span>关联 Agent</div><span class="badge badge-outline">2</span></div>
               <div class="panel-body stack-sm">
-                <div class="list-row" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px">
+                <div class="list-row list-row-boxed">
                   <span class="tile"><span data-icon="message"></span></span>
                   <div class="list-main"><div class="list-title"><a href="agent-detail.html">智能客服 Agent</a></div><div class="list-sub">v1.2 · 运行中</div></div>
                 </div>
-                <div class="list-row" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px">
+                <div class="list-row list-row-boxed">
                   <span class="tile tile-cyan"><span data-icon="compass"></span></span>
                   <div class="list-main"><div class="list-title">行程助手 Agent</div><div class="list-sub">v1.0 · 运行中</div></div>
                 </div>

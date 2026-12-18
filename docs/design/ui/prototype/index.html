@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="index">
   <div class="app-shell">
@@ -45,7 +46,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-top"><span class="stat-label">今日费用估算</span><span class="stat-icon" data-icon="chart"></span></div>
-            <div class="stat-value"><small style="margin:0 2px 0 0">¥</small>1,234</div>
+            <div class="stat-value"><small class="stat-unit">¥</small>1,234</div>
             <div class="stat-foot"><span class="delta up"><span data-icon="trend-up" data-icon-class="icon-sm"></span>5.2%</span><span>较昨日</span></div>
             <span class="stat-spark" data-spark="cost" data-color="#0C9880"></span>
           </div>
@@ -80,11 +81,11 @@
                 <div class="panel-title">资源配额</div>
                 <div class="panel-sub">当前用量 / 月度上限</div>
               </div>
-              <a class="link" href="system-settings.html" style="font-size:12px">配额设置</a>
+              <a class="link fs-12" href="system-settings.html">配额设置</a>
             </div>
             <div class="quota-list" data-render="quotas"></div>
             <div class="panel-foot">
-              <span><span data-icon="info" data-icon-class="icon-sm" style="display:inline-flex;vertical-align:-2px"></span> 配额使用达到 80% 时触发预警通知</span>
+              <span><span class="icon-inline" data-icon="info" data-icon-class="icon-sm"></span> 配额使用达到 80% 时触发预警通知</span>
             </div>
           </section>
         </div>
@@ -96,7 +97,7 @@
                 <div class="panel-title">Agent 调用排行</div>
                 <div class="panel-sub">近 7 天调用量 Top 5</div>
               </div>
-              <a class="link" href="agents.html" style="font-size:12px">全部 Agent</a>
+              <a class="link fs-12" href="agents.html">全部 Agent</a>
             </div>
             <div data-render="topAgents"></div>
           </section>
@@ -107,7 +108,7 @@
                 <div class="panel-title">最近告警</div>
                 <div class="panel-sub">近 24 小时系统事件</div>
               </div>
-              <a class="link" href="system-alerts.html" style="font-size:12px">告警规则</a>
+              <a class="link fs-12" href="system-alerts.html">告警规则</a>
             </div>
             <div data-render="alerts"></div>
           </section>

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="model-create" data-required-perm="model:list">
   <div class="app-shell">
@@ -69,13 +70,13 @@
             <section class="panel">
               <div class="panel-head"><div><div class="panel-title"><span data-icon="layers"></span>能力与上下文</div><div class="panel-sub">用于 Agent 能力匹配与路由</div></div></div>
               <div class="panel-body">
-                <div class="label" style="margin-bottom:8px">支持能力</div>
-                <div class="row-wrap" style="margin-bottom:14px">
-                  <label class="check-row" style="padding:7px 11px;border:1px solid #a9c9ee;border-radius:8px;background:var(--primary-faint)"><input type="checkbox" checked> function_call</label>
-                  <label class="check-row" style="padding:7px 11px;border:1px solid #a9c9ee;border-radius:8px;background:var(--primary-faint)"><input type="checkbox" checked> vision</label>
-                  <label class="check-row" style="padding:7px 11px;border:1px solid #a9c9ee;border-radius:8px;background:var(--primary-faint)"><input type="checkbox" checked> streaming</label>
-                  <label class="check-row" style="padding:7px 11px;border:1px solid var(--line);border-radius:8px"><input type="checkbox"> embedding</label>
-                  <label class="check-row" style="padding:7px 11px;border:1px solid var(--line);border-radius:8px"><input type="checkbox"> json_mode</label>
+                <div class="label mb-8">支持能力</div>
+                <div class="row-wrap mb-14">
+                  <label class="check-row option-chip"><input type="checkbox" checked> function_call</label>
+                  <label class="check-row option-chip"><input type="checkbox" checked> vision</label>
+                  <label class="check-row option-chip"><input type="checkbox" checked> streaming</label>
+                  <label class="check-row option-chip"><input type="checkbox"> embedding</label>
+                  <label class="check-row option-chip"><input type="checkbox"> json_mode</label>
                 </div>
                 <div class="form-grid">
                   <div class="field">
@@ -85,9 +86,9 @@
                   </div>
                   <div class="field">
                     <label class="label">默认模型</label>
-                    <div class="row-between" style="height:36px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface-alt)">
-                      <span style="font-size:12.5px;color:var(--muted)">设为平台推荐的默认对话模型</span>
-                      <button type="button" class="switch" data-switch data-switch-name="默认模型" aria-label="设为默认模型"></button>
+                    <div class="row-between switch-field">
+                      <span class="fs-12-5 muted">设为平台推荐的默认对话模型</span>
+                      <button type="button" class="switch" role="switch" aria-checked="false" data-switch data-switch-name="默认模型" aria-label="设为默认模型"></button>
                     </div>
                   </div>
                 </div>
@@ -128,10 +129,10 @@
               <div class="panel-body">
                 <div class="entity">
                   <span class="tile tile-lg"><span data-icon="cpu"></span></span>
-                  <div><div class="cell-main" style="font-size:14px">GPT-4o</div><div class="cell-sub mono">gpt-4o · OpenAI</div></div>
+                  <div><div class="cell-main fs-14">GPT-4o</div><div class="cell-sub mono">gpt-4o · OpenAI</div></div>
                 </div>
                 <div class="divider"></div>
-                <dl class="kv" style="grid-template-columns:80px 1fr;font-size:12.5px">
+                <dl class="kv kv-cols-80 kv-sm">
                   <dt>能力</dt><dd>function_call · vision · streaming</dd>
                   <dt>上下文</dt><dd class="num">128K</dd>
                   <dt>输入价格</dt><dd class="num">$2.50 / 1K</dd>
@@ -152,7 +153,7 @@
   ],
   <span class="code-key">"stream"</span>: true
 }</div>
-                <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>请先在「模型供应商」中配置对应供应商的 API Key 与端点。</span></div>
+                <div class="callout mt-12"><span data-icon="info"></span><span>请先在「模型供应商」中配置对应供应商的 API Key 与端点。</span></div>
               </div>
             </section>
           </aside>

@@ -43,10 +43,16 @@
     return d;
   }
 
+  function applySwatches(root) {
+    root.querySelectorAll('[data-color]').forEach(function (el) {
+      el.style.backgroundColor = el.getAttribute('data-color');
+    });
+  }
+
   function legendHtml(items) {
     if (!items || !items.length) return '';
     return '<div class="chart-legend">' + items.map(function (it) {
-      return '<span class="lg-item"><i class="lg-swatch' + (it.type === 'line' ? ' line' : '') + '" style="background:' + it.color + '"></i>' + esc(it.name) + '</span>';
+      return '<span class="lg-item"><i class="lg-swatch' + (it.type === 'line' ? ' line' : '') + '" data-color="' + esc(it.color) + '"></i>' + esc(it.name) + '</span>';
     }).join('') + '</div>';
   }
 
@@ -105,6 +111,7 @@
 
     var lg = o.legend === false ? '' : legendHtml(series.map(function (s) { return { name: s.name, color: s.color, type: 'line' }; }));
     el.innerHTML = lg + '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img">' + svg + '</svg>';
+    applySwatches(el);
   }
 
   function bars(el, o) {
@@ -165,6 +172,7 @@
     });
     var lg = o.legend === false || series.length < 2 ? '' : legendHtml(series.map(function (s) { return { name: s.name, color: s.color }; }));
     el.innerHTML = lg + '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img">' + svg + '</svg>';
+    applySwatches(el);
   }
 
   function arcPath(cx, cy, r1, r2, a0, a1) {
@@ -201,9 +209,10 @@
     }
     var legend = items.map(function (it) {
       var pct = o.showPct === false ? '' : ' <span class="lg-val">' + Math.round(it.value / total * 100) + '%</span>';
-      return '<li><i class="swatch" style="background:' + it.color + '"></i><span class="lg-name">' + esc(it.label) + '</span>' + pct + '</li>';
+      return '<li><i class="swatch" data-color="' + esc(it.color) + '"></i><span class="lg-name">' + esc(it.label) + '</span>' + pct + '</li>';
     }).join('');
     el.innerHTML = '<div class="donut-wrap"><svg viewBox="0 0 ' + size + ' ' + size + '" width="' + size + '" height="' + size + '" role="img">' + svg + '</svg><ul class="donut-legend">' + legend + '</ul></div>';
+    applySwatches(el);
   }
 
   function radar(el, o) {

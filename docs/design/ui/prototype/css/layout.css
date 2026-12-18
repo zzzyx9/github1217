@@ -564,6 +564,10 @@
   align-items: start;
 }
 
+.grid-aside {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+
 .stack {
   display: flex;
   flex-direction: column;

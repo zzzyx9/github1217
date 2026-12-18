@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="system-settings" data-required-perm="system:settings">
   <div class="app-shell">
@@ -112,7 +113,7 @@
                     <input class="input" id="set-smtp-from" type="text" value="辰光 Agent">
                   </div>
                   <div class="field span-2">
-                    <div class="label" style="margin-bottom:2px">告警通知渠道</div>
+                    <div class="label mb-2">告警通知渠道</div>
                     <div class="row-wrap">
                       <label class="check-row"><input type="checkbox" checked> 邮件</label>
                       <label class="check-row"><input type="checkbox" checked> 钉钉机器人</label>
@@ -142,22 +143,22 @@
                 <div class="divider"></div>
                 <div class="stack-sm">
                   <div class="row-between">
-                    <div><div class="cell-main" style="font-size:13px">强制密码复杂度</div><div class="cell-sub">至少 8 位，包含大小写字母与数字</div></div>
-                    <button type="button" class="switch is-on" data-switch data-switch-name="强制密码复杂度" aria-label="强制密码复杂度"></button>
+                    <div><div class="cell-main fs-13">强制密码复杂度</div><div class="cell-sub">至少 8 位，包含大小写字母与数字</div></div>
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="强制密码复杂度" aria-label="强制密码复杂度"></button>
                   </div>
                   <div class="row-between">
-                    <div><div class="cell-main" style="font-size:13px">开启操作审计日志</div><div class="cell-sub">记录所有写操作与登录事件，不可关闭（生产环境）</div></div>
-                    <button type="button" class="switch is-on" data-switch data-switch-name="操作审计日志" aria-label="开启操作审计日志"></button>
+                    <div><div class="cell-main fs-13">开启操作审计日志</div><div class="cell-sub">记录所有写操作与登录事件，不可关闭（生产环境）</div></div>
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="操作审计日志" aria-label="开启操作审计日志"></button>
                   </div>
                   <div class="row-between">
-                    <div><div class="cell-main" style="font-size:13px">生产环境关闭 API 文档</div><div class="cell-sub">APP_DEBUG=false 时关闭 /docs、/redoc、/openapi.json</div></div>
-                    <button type="button" class="switch is-on" data-switch data-switch-name="关闭 API 文档" aria-label="生产环境关闭 API 文档"></button>
+                    <div><div class="cell-main fs-13">生产环境关闭 API 文档</div><div class="cell-sub">APP_DEBUG=false 时关闭 /docs、/redoc、/openapi.json</div></div>
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="关闭 API 文档" aria-label="生产环境关闭 API 文档"></button>
                   </div>
                 </div>
               </div>
             </section>
 
-            <div class="row" style="justify-content:flex-end">
+            <div class="row justify-end">
               <button type="button" class="btn btn-ghost" data-toast="已恢复上次保存的配置（原型演示）">取消</button>
               <button type="button" class="btn btn-primary" data-perm="system:settings" data-toast="系统配置已保存（原型演示）" data-tone="success"><span data-icon="save"></span>保存配置</button>
             </div>

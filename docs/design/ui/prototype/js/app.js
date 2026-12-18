@@ -78,6 +78,7 @@
     'system-alerts': { nav: 'system-alerts', crumbs: [{ label: '系统管理' }, { label: '告警规则' }] },
     'system-settings': { nav: 'system-settings', crumbs: [{ label: '系统管理' }, { label: '系统配置' }] },
     'profile': { nav: '', crumbs: [{ label: '个人中心' }] },
+    'settings': { nav: '', crumbs: [{ label: '个人设置' }] },
     'forbidden': { nav: '', crumbs: [{ label: '无权限' }] }
   };
 
@@ -131,7 +132,7 @@
         '<nav class="sidebar-nav" aria-label="主导航">' +
           '<div class="nav-label">平台功能</div>' +
           NAV_MAIN.map(function (it) { return navItemHtml(it, activeKey, false); }).join('') +
-          '<div class="nav-label" style="margin-top:8px">系统管理</div>' +
+          '<div class="nav-label mt-8">系统管理</div>' +
           '<div class="nav-sub">' +
             NAV_SYSTEM.map(function (it) { return navItemHtml(it, activeKey, true); }).join('') +
           '</div>' +
@@ -202,6 +203,16 @@
     $$('[data-perm]').forEach(function (el) {
       var code = el.getAttribute('data-perm');
       el.hidden = !hasPerm(code);
+    });
+  }
+
+  /* Dynamic progress-bar widths (percentages come from mock data, so they
+     cannot live in the static stylesheet). */
+  function applyFills(root) {
+    $$('[data-fill]', root).forEach(function (el) {
+      var width = Number(el.getAttribute('data-fill'));
+      if (!Number.isFinite(width)) return;
+      el.style.width = width + '%';
     });
   }
 
@@ -278,7 +289,7 @@
   function confirmModal(title, message, confirmText, onConfirm) {
     openModal({
       title: title,
-      body: '<p style="line-height:1.7">' + esc(message) + '</p>',
+      body: '<p class="modal-text">' + esc(message) + '</p>',
       confirmText: confirmText || '确认',
       warn: true,
       onConfirm: onConfirm
@@ -380,7 +391,7 @@
       quotasEl.innerHTML = d.quotas.map(function (q) {
         return '<div class="quota-item">' +
           '<div class="row-between"><span>' + esc(q.name) + '</span><span class="q-val">' + esc(q.used) + (q.total ? ' / ' + esc(q.total) : '') + '</span></div>' +
-          '<div class="progress' + (q.warn ? ' warn' : '') + '"><i style="width:' + q.pct + '%"></i></div>' +
+          '<div class="progress' + (q.warn ? ' warn' : '') + '"><i class="progress-fill" data-fill="' + q.pct + '"></i></div>' +
         '</div>';
       }).join('');
     }
@@ -414,7 +425,7 @@
     if (!tbody) return;
     tbody.innerHTML = M.models.map(function (m) {
       return '<tr data-filter-row data-search="' + esc(m.name + ' ' + m.modelId + ' ' + m.provider) + '">' +
-        '<td><div class="entity"><span class="tile">' + iconSvg('cpu') + '</span><div><div class="cell-main">' + esc(m.name) + (m.isDefault ? ' <span class="badge badge-info" style="margin-left:4px">默认</span>' : '') + '</div><div class="cell-sub mono">' + esc(m.modelId) + '</div></div></div></td>' +
+        '<td><div class="entity"><span class="tile">' + iconSvg('cpu') + '</span><div><div class="cell-main">' + esc(m.name) + (m.isDefault ? ' <span class="badge badge-info ml-4">默认</span>' : '') + '</div><div class="cell-sub mono">' + esc(m.modelId) + '</div></div></div></td>' +
         '<td class="nowrap">' + esc(m.provider) + '</td>' +
         '<td><div class="cap-list">' + m.caps.map(function (c) { return '<span class="tag">' + esc(c) + '</span>'; }).join('') + '</div></td>' +
         '<td class="cell-num">' + esc(m.context) + '</td>' +
@@ -436,20 +447,20 @@
     var stTone = { connected: 'success', disconnected: 'neutral', error: 'warn' };
     grid.innerHTML = M.providers.map(function (p) {
       return '<div class="kb-card" data-filter-row data-search="' + esc(p.name + ' ' + p.endpoint + ' ' + p.type) + '">' +
-        '<div class="kb-head"><span class="tile tile-lg' + (toneClass[p.tone] || '') + '"><span class="mono" style="font-size:12px;font-weight:700">' + esc(p.mark) + '</span></span>' + badge(p.statusLabel, stTone[p.status]) + '</div>' +
+        '<div class="kb-head"><span class="tile tile-lg' + (toneClass[p.tone] || '') + '"><span class="mono mono-mark">' + esc(p.mark) + '</span></span>' + badge(p.statusLabel, stTone[p.status]) + '</div>' +
         '<div class="kb-name">' + esc(p.name) + '</div>' +
         '<div class="kb-desc">' + esc(p.endpoint) + '</div>' +
         '<div class="kb-stats">' +
           '<div class="kb-stat"><div class="s-val">' + p.modelCount + '</div><div class="s-label">关联模型</div></div>' +
-          '<div class="kb-stat"><div class="s-val" style="font-size:14px">' + esc(p.latency) + '</div><div class="s-label">连接延迟</div></div>' +
-          '<div class="kb-stat"><div class="s-val" style="font-size:14px">' + esc(p.type) + '</div><div class="s-label">类型</div></div>' +
+          '<div class="kb-stat"><div class="s-val s-val-sm">' + esc(p.latency) + '</div><div class="s-label">连接延迟</div></div>' +
+          '<div class="kb-stat"><div class="s-val s-val-sm">' + esc(p.type) + '</div><div class="s-label">类型</div></div>' +
         '</div>' +
         '<div class="kb-foot"><span class="mono">' + esc(p.key) + '</span>' +
           '<span class="links"><button type="button" class="btn btn-ghost btn-sm" data-toast="正在测试连接…（原型演示）" data-tone="success">' + iconSvg('plug') + '测试连接</button></span>' +
         '</div>' +
       '</div>';
     }).join('') +
-    '<button type="button" class="add-card" data-modal="provider">' + iconSvg('plus', 'icon-lg') + '<span>添加模型供应商</span><span class="faint" style="font-size:11.5px">接入 OpenAI / Anthropic / 阿里云 / 本地模型</span></button>';
+    '<button type="button" class="add-card" data-modal="provider">' + iconSvg('plus', 'icon-lg') + '<span>添加模型供应商</span><span class="faint fs-11-5">接入 OpenAI / Anthropic / 阿里云 / 本地模型</span></button>';
   };
 
   RENDERERS.prompts = function () {
@@ -483,7 +494,7 @@
         '<div class="kb-head"><span class="tile tile-lg' + tileTone + '">' + iconSvg(k.icon) + '</span>' + badge(k.statusLabel, stTone[k.status]) + '</div>' +
         '<a class="kb-name" href="knowledge-detail.html">' + esc(k.name) + '</a>' +
         '<div class="kb-desc">' + esc(k.desc) + '</div>' +
-        (k.progress ? '<div class="progress" style="margin-top:10px"><i style="width:' + k.progress + '%"></i></div>' : '') +
+        (k.progress ? '<div class="progress mt-10"><i class="progress-fill" data-fill="' + k.progress + '"></i></div>' : '') +
         '<div class="kb-stats">' +
           '<div class="kb-stat"><div class="s-val">' + k.docs + '</div><div class="s-label">文档</div></div>' +
           '<div class="kb-stat"><div class="s-val">' + esc(k.segs) + '</div><div class="s-label">分段</div></div>' +
@@ -511,7 +522,7 @@
       action += '<button class="btn-icon" type="button" data-confirm="删除文档「' + esc(d.name) + '」将同时删除其在 MinIO 中的对象及所有分段，且不可恢复。" data-confirm-title="删除文档" data-confirm-text="确认删除" title="删除" aria-label="删除">' + iconSvg('trash') + '</button>';
       return '<tr data-filter-row data-status="' + d.status + '" data-search="' + esc(d.name) + '">' +
         '<td><div class="entity"><span class="tile' + (typeTone[d.type] || '') + '">' + iconSvg('file-text') + '</span><div><div class="cell-main">' + esc(d.name) + '</div>' +
-          (d.error ? '<div class="cell-sub" style="color:var(--amber)">' + esc(d.error) + '</div>' : '<div class="cell-sub">' + esc(d.type.toUpperCase()) + ' · ' + esc(d.size) + '</div>') +
+          (d.error ? '<div class="cell-sub is-amber">' + esc(d.error) + '</div>' : '<div class="cell-sub">' + esc(d.type.toUpperCase()) + ' · ' + esc(d.size) + '</div>') +
         '</div></div></td>' +
         '<td>' + badge(d.statusLabel, stTone[d.status]) + '</td>' +
         '<td class="cell-num">' + (d.segs || '—') + '</td>' +
@@ -533,7 +544,7 @@
           '<div class="seg-content">' + esc(s.content) + '</div>' +
           '<div class="result-meta"><span>' + esc(s.doc) + '</span><span class="dot-sep">·</span><span>' + s.words + ' 字</span><span class="dot-sep">·</span><span>' + s.tokens + ' tokens</span><span class="dot-sep">·</span><span>命中 ' + s.hits + ' 次</span></div>' +
         '</div>' +
-        '<div class="row" style="flex:none">' +
+        '<div class="row flex-none">' +
           '<button class="btn-icon" type="button" data-toast="打开分段编辑器（原型演示）" title="编辑" aria-label="编辑">' + iconSvg('edit') + '</button>' +
           '<button class="btn-icon" type="button" data-confirm="确定删除第 ' + s.pos + ' 个分段吗？删除后向量索引会同步更新。" data-confirm-title="删除分段" data-confirm-text="确认删除" title="删除" aria-label="删除">' + iconSvg('trash') + '</button>' +
         '</div>' +
@@ -548,11 +559,12 @@
       box.innerHTML = M.retrievalResults.map(function (r) {
         return '<div class="result-card">' +
           '<div class="result-head"><div class="entity"><span class="tile tile-cyan">' + iconSvg('file-text') + '</span><div><div class="cell-main">' + esc(r.doc) + '</div><div class="cell-sub">分段 #' + r.pos + ' · 混合检索（向量 + 关键词）</div></div></div>' +
-          '<span class="result-score"><span class="num">' + r.score.toFixed(2) + '</span><span class="progress bar"><i style="width:' + Math.round(r.score * 100) + '%"></i></span></span></div>' +
+          '<span class="result-score"><span class="num">' + r.score.toFixed(2) + '</span><span class="progress bar"><i class="progress-fill" data-fill="' + Math.round(r.score * 100) + '"></i></span></span></div>' +
           '<div class="result-content">' + r.content + '</div>' +
-          '<div class="result-meta"><span>' + esc(iconSvg('clock').replace('<svg', '<svg style="display:inline;width:12px;height:12px;vertical-align:-1px"')) + ' 检索耗时 86 ms</span><span class="dot-sep">·</span><span>top_k = 5</span></div>' +
+          '<div class="result-meta"><span>' + iconSvg('clock', 'icon-xs') + ' 检索耗时 86 ms</span><span class="dot-sep">·</span><span>top_k = 5</span></div>' +
         '</div>';
       }).join('');
+      applyFills(box);
     }
     draw();
     var btn = $('#retrieval-btn');
@@ -609,7 +621,7 @@
         '<td class="cell-num">' + esc(c.tokens) + '</td>' +
         '<td class="cell-num">' + esc(c.cost) + '</td>' +
         '<td>' + stars(c.satisfaction) + '</td>' +
-        '<td>' + badge(c.statusLabel, stTone[c.status]) + (c.error ? '<div class="cell-sub" style="color:var(--amber)">' + esc(c.error) + '</div>' : '') + '</td>' +
+        '<td>' + badge(c.statusLabel, stTone[c.status]) + (c.error ? '<div class="cell-sub is-amber">' + esc(c.error) + '</div>' : '') + '</td>' +
         '<td class="muted nowrap">' + esc(c.time) + '</td>' +
         '<td class="col-actions"><a class="btn-icon" href="conversation-detail.html" title="查看详情" aria-label="查看详情">' + iconSvg('eye') + '</a></td>' +
       '</tr>';
@@ -634,9 +646,9 @@
         var d = M.traceSteps[Number(step.getAttribute('data-trace-step'))];
         var detail = $('#trace-detail');
         if (detail) {
-          detail.innerHTML = '<div class="row-between" style="margin-bottom:8px"><span class="cell-main">' + esc(d.title) + '</span><span class="badge badge-info">' + esc(d.time) + '</span></div>' +
-            '<div class="debug-desc" style="margin-bottom:8px">' + esc(d.desc) + '</div>' +
-            '<div class="kv" style="grid-template-columns:80px 1fr;font-size:12px"><dt>步骤标识</dt><dd class="mono">' + esc(d.step) + '</dd><dt>Token 数</dt><dd class="num">' + esc(d.tokens) + '</dd></div>';
+          detail.innerHTML = '<div class="row-between mb-8"><span class="cell-main">' + esc(d.title) + '</span><span class="badge badge-info">' + esc(d.time) + '</span></div>' +
+            '<div class="debug-desc mb-8">' + esc(d.desc) + '</div>' +
+            '<div class="kv kv-cols-80 kv-xs"><dt>步骤标识</dt><dd class="mono">' + esc(d.step) + '</dd><dt>Token 数</dt><dd class="num">' + esc(d.tokens) + '</dd></div>';
         }
       });
     }
@@ -649,7 +661,7 @@
       return '<tr>' +
         '<td class="cell-main">' + esc(a.name) + '</td>' +
         '<td class="cell-num">' + a.calls.toLocaleString('en-US') + '</td>' +
-        '<td style="min-width:120px"><div class="row"><div class="progress" style="flex:1"><i style="width:' + a.share + '%"></i></div><span class="num muted" style="font-size:12px">' + a.share + '%</span></div></td>' +
+        '<td class="min-w-120"><div class="row"><div class="progress flex-1"><i class="progress-fill" data-fill="' + a.share + '"></i></div><span class="num muted fs-12">' + a.share + '%</span></div></td>' +
         '<td class="cell-num">' + esc(a.tokens) + '</td>' +
         '<td class="cell-num">' + esc(a.cost) + '</td>' +
         '<td class="cell-num">' + esc(a.rate) + '</td>' +
@@ -665,7 +677,7 @@
         '<td class="cell-main">' + esc(c.name) + '</td>' +
         '<td class="cell-num">' + esc(c.calls) + '</td>' +
         '<td class="cell-num">' + esc(c.cost) + '</td>' +
-        '<td style="min-width:140px"><div class="row"><div class="progress" style="flex:1"><i style="width:' + c.pct + '%"></i></div><span class="num muted" style="font-size:12px">' + c.pct + '%</span></div></td>' +
+        '<td class="min-w-140"><div class="row"><div class="progress flex-1"><i class="progress-fill" data-fill="' + c.pct + '"></i></div><span class="num muted fs-12">' + c.pct + '%</span></div></td>' +
       '</tr>';
     }).join('');
   };
@@ -676,16 +688,16 @@
       dims.innerHTML = M.analytics.evaluation.dims.map(function (d) {
         var tone = d.score >= d.target ? '' : ' warn';
         return '<div class="eval-dim"><span class="d-name">' + esc(d.name) + '</span>' +
-          '<div class="progress' + tone + '"><i style="width:' + d.score + '%"></i></div>' +
+          '<div class="progress' + tone + '"><i class="progress-fill" data-fill="' + d.score + '"></i></div>' +
           '<span class="d-val">' + d.score + '</span><span class="d-target">目标 ' + d.target + '</span></div>';
       }).join('');
     }
     var dist = $('[data-render="evalDist"]');
     if (dist) {
       dist.innerHTML = M.analytics.evaluation.distribution.map(function (d) {
-        var color = d.star >= 4 ? 'linear-gradient(90deg,#4ea5ff,#1b6fe3)' : d.star === 3 ? 'linear-gradient(90deg,#7fc0e8,#0a9cd6)' : 'linear-gradient(90deg,#f0bc5e,#c98a18)';
+        var tone = d.star >= 4 ? '' : d.star === 3 ? ' cyan' : ' warn';
         return '<div class="eval-dim"><span class="d-name">' + d.star + ' 星</span>' +
-          '<div class="progress"><i style="width:' + d.pct + '%;background:' + color + '"></i></div>' +
+          '<div class="progress' + tone + '"><i class="progress-fill" data-fill="' + d.pct + '"></i></div>' +
           '<span class="d-val">' + d.pct + '%</span></div>';
       }).join('');
     }
@@ -697,7 +709,7 @@
     tbody.innerHTML = M.users.map(function (u) {
       var initials = u.name.slice(0, 1);
       return '<tr data-filter-row data-status="' + u.status + '" data-search="' + esc(u.username + ' ' + u.name + ' ' + u.email + ' ' + u.dept + ' ' + u.roles.join(' ')) + '">' +
-        '<td><div class="entity"><span class="avatar avatar-sm">' + esc(initials) + '</span><div><div class="cell-main">' + esc(u.name) + ' <span class="muted mono" style="font-weight:400">@' + esc(u.username) + '</span></div><div class="cell-sub">' + esc(u.email) + '</div></div></div></td>' +
+        '<td><div class="entity"><span class="avatar avatar-sm">' + esc(initials) + '</span><div><div class="cell-main">' + esc(u.name) + ' <span class="muted mono fw-400">@' + esc(u.username) + '</span></div><div class="cell-sub">' + esc(u.email) + '</div></div></div></td>' +
         '<td><div class="cap-list">' + u.roles.map(function (r) { return '<span class="badge badge-outline">' + esc(r) + '</span>'; }).join('') + '</div></td>' +
         '<td>' + esc(u.dept) + '</td>' +
         '<td>' + badge(u.statusLabel, u.status === 'active' ? 'success' : 'neutral') + '</td>' +
@@ -774,7 +786,7 @@
       total += checkedCount;
       return '<div class="perm-group">' +
         '<div class="perm-group-head"><span class="perm-group-name">' + iconSvg(g.icon) + esc(g.name) + '</span>' +
-        '<span class="faint num" style="font-size:11px">' + checkedCount + ' / ' + g.items.length + '</span></div>' +
+        '<span class="faint num fs-11">' + checkedCount + ' / ' + g.items.length + '</span></div>' +
         '<div class="perm-list">' + g.items.map(function (it) {
           return '<label class="perm-check"><input type="checkbox" data-perm-code="' + it.code + '"' + (set[it.code] ? ' checked' : '') + (hasPerm('role:assign_permissions') ? '' : ' disabled') + '><span class="code-chip">' + it.code + '</span><span class="p-name">' + esc(it.name) + '</span></label>';
         }).join('') + '</div></div>';
@@ -839,7 +851,7 @@
       return '<tr data-filter-row data-status="' + k.status + '" data-search="' + esc(k.name + ' ' + k.scope) + '">' +
         '<td><div class="cell-main">' + esc(k.name) + '</div><div class="cell-sub">创建于 ' + esc(k.created) + '</div></td>' +
         '<td><span class="mono cell-main">' + esc(k.prefix) + '••••••••' + esc(k.tail) + '</span> ' +
-          '<button class="btn-icon" type="button" data-copy="' + esc(k.prefix + 'demo' + k.tail) + '" title="复制密钥" aria-label="复制密钥" style="width:24px;height:24px">' + iconSvg('copy') + '</button></td>' +
+          '<button class="btn-icon btn-icon-sm" type="button" data-copy="' + esc(k.prefix + 'demo' + k.tail) + '" title="复制密钥" aria-label="复制密钥">' + iconSvg('copy') + '</button></td>' +
         '<td>' + esc(k.scope) + '</td>' +
         '<td>' + badge(k.statusLabel, k.status === 'active' ? 'success' : 'neutral') + '</td>' +
         '<td class="cell-num">' + esc(k.calls) + '</td>' +
@@ -859,11 +871,11 @@
     var tone = { '创建': 'info', '发布': 'info', '上传': 'info', '更新': 'neutral', '分配权限': 'neutral', '删除': 'warn', '回滚': 'warn', '登录': 'success', '导出': 'outline' };
     tbody.innerHTML = M.auditLogs.map(function (l) {
       return '<tr data-filter-row data-module="' + esc(l.module) + '" data-search="' + esc(l.user + ' ' + l.action + ' ' + l.module + ' ' + l.target + ' ' + l.detail) + '">' +
-        '<td class="muted nowrap num" style="font-size:12px">' + esc(l.time) + '</td>' +
+        '<td class="muted nowrap num fs-12">' + esc(l.time) + '</td>' +
         '<td><span class="cell-main">' + esc(l.user) + '</span></td>' +
         '<td>' + badge(l.action, tone[l.action] || 'neutral', false) + '</td>' +
         '<td class="nowrap">' + esc(l.module) + '</td>' +
-        '<td><div class="cell-main" style="font-weight:500">' + esc(l.target) + '</div><div class="cell-sub">' + esc(l.detail) + '</div></td>' +
+        '<td><div class="cell-main is-medium">' + esc(l.target) + '</div><div class="cell-sub">' + esc(l.detail) + '</div></td>' +
         '<td class="mono muted">' + esc(l.ip) + '</td>' +
       '</tr>';
     }).join('');
@@ -879,7 +891,7 @@
           '<div class="row"><span class="list-title">' + esc(r.name) + '</span>' + badge(r.level, r.levelTone === 'amber' ? 'warn' : r.levelTone === 'info' ? 'info' : 'warn') + '</div>' +
           '<div class="list-sub"><span class="mono">' + esc(r.metric + ' ' + r.op + ' ' + r.threshold) + '</span> · 持续 ' + esc(r.duration) + ' · 通知：' + esc(r.channels.join(' / ')) + '</div>' +
         '</div>' +
-        '<div class="rank-metric" style="min-width:110px"><div class="m-val" style="font-size:12px">' + esc(r.lastTrigger) + '</div><div class="m-label">最近触发 · 共 ' + r.triggerCount + ' 次</div></div>' +
+        '<div class="rank-metric min-w-110"><div class="m-val is-sm">' + esc(r.lastTrigger) + '</div><div class="m-label">最近触发 · 共 ' + r.triggerCount + ' 次</div></div>' +
         '<button type="button" class="switch' + (r.status === 'on' ? ' is-on' : '') + '" role="switch" aria-checked="' + (r.status === 'on') + '" aria-label="启用规则 ' + esc(r.name) + '" data-switch data-switch-name="' + esc(r.name) + '"></button>' +
         '<button class="btn-icon" type="button" data-toast="打开规则编辑（原型演示）" aria-label="编辑">' + iconSvg('edit') + '</button>' +
       '</div>';
@@ -912,7 +924,7 @@
           { k: 'Max Tokens', a: v.tokens, b: cur.tokens },
           { k: 'System Prompt', a: v.version === 'v1.0' ? '基础客服提示词' : '含知识库引用与兜底话术', b: '含知识库引用与兜底话术' }
         ];
-        diff.innerHTML = '<div class="row-between" style="margin-bottom:10px"><div><div class="panel-title">' + esc(v.version) + ' 配置快照</div><div class="panel-sub">' + esc(v.note) + '</div></div>' +
+        diff.innerHTML = '<div class="row-between mb-10"><div><div class="panel-title">' + esc(v.version) + ' 配置快照</div><div class="panel-sub">' + esc(v.note) + '</div></div>' +
           (v.current ? '' : '<button type="button" class="btn btn-warn btn-sm" data-confirm="回滚后，Agent 的当前配置将恢复为 ' + esc(v.version) + ' 的内容，并生成一条新的当前版本记录。" data-confirm-title="回滚版本" data-confirm-text="确认回滚"><span>' + iconSvg('rotate-ccw', 'icon-sm') + '</span>回滚到此版本</button>') +
           '</div>' +
           rows.map(function (r) {
@@ -921,7 +933,7 @@
               '<span class="' + (changed ? 'diff-old' : 'diff-new') + '">' + esc(r.a) + '</span>' +
               '<span class="' + (changed ? 'diff-new' : 'diff-new') + '">' + esc(r.b) + '</span></div>';
           }).join('') +
-          '<div class="row faint" style="margin-top:10px;font-size:11.5px"><span>左侧为所选版本</span><span class="dot-sep">·</span><span>右侧为当前版本（' + esc(cur.version) + '）</span></div>';
+          '<div class="row faint mt-10 fs-11-5"><span>左侧为所选版本</span><span class="dot-sep">·</span><span>右侧为当前版本（' + esc(cur.version) + '）</span></div>';
       }
     }
     draw();
@@ -1134,7 +1146,7 @@
         onDone: function () {
           var out = $('#model-output');
           if (out) {
-            out.innerHTML = '<div class="msg-bubble" style="background:#f7fbff;border-color:#dbe8f6;color:var(--ink-2)">辰光 Agent 平台支持按「用户 → 角色 → 权限」链路进行细粒度访问控制，所有受保护接口统一挂载 <code>require_permission</code>；认证失败返回 HTTP 401，无权限返回 HTTP 403，并在前端隐藏无权限入口。</div>' +
+            out.innerHTML = '<div class="msg-bubble msg-bubble-plain">辰光 Agent 平台支持按「用户 → 角色 → 权限」链路进行细粒度访问控制，所有受保护接口统一挂载 <code>require_permission</code>；认证失败返回 HTTP 401，无权限返回 HTTP 403，并在前端隐藏无权限入口。</div>' +
               '<div class="msg-meta"><span>首字延迟 420 ms</span><span>·</span><span>总耗时 1.32 s</span><span>·</span><span>输入 286 tokens</span><span>·</span><span>输出 112 tokens</span></div>';
           }
         }
@@ -1316,7 +1328,7 @@
         fieldHtml('邮箱 <span class="req">*</span>', 'name@example.com', true) +
         fieldHtml('初始密码 <span class="req">*</span>', '至少 6 位字符') +
         '<div class="field"><label class="label">角色</label><select class="select"><option>运营人员</option><option>开发者</option><option>管理员</option><option>审计员</option></select></div>' +
-        '</div><div class="callout" style="margin-top:12px">' + iconSvg('info') + '<span>新用户默认启用，首次登录后建议修改密码。</span></div>',
+        '</div><div class="callout mt-12">' + iconSvg('info') + '<span>新用户默认启用，首次登录后建议修改密码。</span></div>',
       toast: '用户已创建（原型演示）'
     },
     apikey: {
@@ -1326,7 +1338,7 @@
         '<div class="field"><label class="label">权限范围</label><select class="select"><option>Agent 调用 + 只读</option><option>对话日志只读</option><option>全部（沙箱）</option></select></div>' +
         '<div class="field"><label class="label">限流</label><select class="select"><option>120 次/分</option><option>60 次/分</option><option>20 次/分</option></select></div>' +
         fieldHtml('有效期至', '2027-06-30', true) + '</div>' +
-        '<div class="callout callout-warn" style="margin-top:12px">' + iconSvg('alert-triangle') + '<span>密钥仅在创建时完整展示一次，请妥善保存。</span></div>',
+        '<div class="callout callout-warn mt-12">' + iconSvg('alert-triangle') + '<span>密钥仅在创建时完整展示一次，请妥善保存。</span></div>',
       toast: 'API 密钥已生成（原型演示）'
     },
     provider: {
@@ -1343,7 +1355,7 @@
       title: '分配角色',
       confirmText: '保存角色',
       body: '<div class="stack-sm">' + M.roles.map(function (r) {
-        return '<label class="perm-check" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px"><input type="checkbox"' + (r.code === 'operator' ? ' checked' : '') + '><span class="cell-main" style="font-size:13px">' + esc(r.name) + '</span><span class="code-chip">' + esc(r.code) + '</span></label>';
+        return '<label class="perm-check perm-card"><input type="checkbox"' + (r.code === 'operator' ? ' checked' : '') + '><span class="p-name">' + esc(r.name) + '</span><span class="code-chip">' + esc(r.code) + '</span></label>';
       }).join('') + '</div>',
       toast: '角色分配已保存（原型演示）'
     },
@@ -1531,6 +1543,7 @@
     }
 
     initCharts();
+    applyFills(document);
     window.addEventListener('resize', debounce(function () { initCharts(); }, 180));
 
     $$('.range').forEach(function (r) {

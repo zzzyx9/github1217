@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人设置 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
+</head>
+<body data-page="settings">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>个人设置</h1>
+            <p class="desc">管理通知偏好、界面外观与工作习惯，以及您的登录安全选项。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-toast="已恢复上次保存的设置（原型演示）"><span data-icon="rotate-ccw"></span>重置</button>
+            <button type="button" class="btn btn-primary" data-toast="个人设置已保存（原型演示）" data-tone="success"><span data-icon="save"></span>保存设置</button>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <nav class="settings-nav" aria-label="设置分组">
+            <button type="button" class="is-active" data-settings-nav="settings-notify"><span data-icon="bell"></span>通知偏好</button>
+            <button type="button" data-settings-nav="settings-display"><span data-icon="monitor"></span>界面与显示</button>
+            <button type="button" data-settings-nav="settings-work"><span data-icon="sliders"></span>工作偏好</button>
+            <button type="button" data-settings-nav="settings-security"><span data-icon="shield"></span>账号安全</button>
+          </nav>
+
+          <div class="stack">
+            <section class="panel settings-section" id="settings-notify">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="bell"></span>通知偏好</div><div class="panel-sub">选择您希望接收的消息类型与通知方式</div></div></div>
+              <div class="panel-body">
+                <div class="stack-sm">
+                  <div class="row-between">
+                    <div><div class="cell-main fs-13">站内通知</div><div class="cell-sub">在右上角通知中心接收与您相关的告警与系统消息</div></div>
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="站内通知" aria-label="站内通知"></button>
+                  </div>
+                  <div class="row-between">
+                    <div><div class="cell-main fs-13">邮件通知</div><div class="cell-sub">向通知接收邮箱发送重要事件邮件</div></div>
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="邮件通知" aria-label="邮件通知"></button>
+                  </div>
+                  <div class="row-between">
+                    <div><div class="cell-main fs-13">告警触发时提醒我</div><div class="cell-sub">告警规则被触发时立即通知，不受免打扰时段限制</div></div>
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="告警触发提醒" aria-label="告警触发时提醒我"></button>
+                  </div>
+                  <div class="row-between">
+                    <div><div class="cell-main fs-13">每周用量摘要</div><div class="cell-sub">每周一 09:00 发送上周调用量、Token 与费用汇总</div></div>
+                    <button type="button" class="switch" role="switch" aria-checked="false" data-switch data-switch-name="每周用量摘要" aria-label="每周用量摘要"></button>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="set-mail">通知接收邮箱</label>
+                    <input class="input" id="set-mail" type="email" value="admin@example.com">
+                    <span class="hint">与个人资料中的邮箱相互独立，仅用于接收本页启用的通知。</span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-dnd">免打扰时段</label>
+                    <select class="select" id="set-dnd">
+                      <option>不启用</option>
+                      <option selected>22:00 – 次日 08:00</option>
+                      <option>20:00 – 次日 09:00</option>
+                    </select>
+                    <span class="hint">免打扰时段内仅记录站内通知，不发送邮件提醒。</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel settings-section" id="settings-display">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="monitor"></span>界面与显示</div><div class="panel-sub">调整控制台的主题、语言与信息密度，仅对当前账号生效</div></div></div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field span-2">
+                    <div class="label mb-2">主题外观</div>
+                    <div class="row-wrap">
+                      <label class="check-row option-chip"><input type="radio" name="set-theme" checked> 浅色</label>
+                      <label class="check-row option-chip"><input type="radio" name="set-theme"> 跟随系统</label>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-lang">界面语言</label>
+                    <select class="select" id="set-lang">
+                      <option selected>简体中文</option>
+                      <option>English</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-density">表格密度</label>
+                    <select class="select" id="set-density">
+                      <option>紧凑</option>
+                      <option selected>标准（默认）</option>
+                      <option>宽松</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-timefmt">时间格式</label>
+                    <select class="select" id="set-timefmt">
+                      <option selected>2026-12-18 14:20</option>
+                      <option>2026/12/18 14:20</option>
+                      <option>相对时间（3 分钟前）</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="label">侧边栏默认展开</label>
+                    <div class="row-between switch-field">
+                      <span class="cell-sub">进入页面时保持导航完整显示</span>
+                      <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="侧边栏默认展开" aria-label="侧边栏默认展开"></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="stack-sm">
+                  <div class="row-between">
+                    <div><div class="cell-main fs-13">减少动效</div><div class="cell-sub">关闭图表动画与页面过渡效果，降低视觉干扰</div></div>
+                    <button type="button" class="switch" role="switch" aria-checked="false" data-switch data-switch-name="减少动效" aria-label="减少动效"></button>
+                  </div>
+                  <div class="row-between">
+                    <div><div class="cell-main fs-13">显示快捷键提示</div><div class="cell-sub">在表格与弹窗底部展示常用键盘快捷键</div></div>
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="快捷键提示" aria-label="显示快捷键提示"></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel settings-section" id="settings-work">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="sliders"></span>工作偏好</div><div class="panel-sub">设置登录后的常用入口与列表默认行为</div></div></div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="set-home">登录后默认进入</label>
+                    <select class="select" id="set-home">
+                      <option selected>工作台（默认）</option>
+                      <option>Agent 管理</option>
+                      <option>对话日志</option>
+                      <option>数据统计</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-pagesize">列表默认每页条数</label>
+                    <select class="select" id="set-pagesize">
+                      <option>10 条</option>
+                      <option selected>20 条（默认）</option>
+                      <option>50 条</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-range">对话日志默认时间范围</label>
+                    <select class="select" id="set-range">
+                      <option>最近 24 小时</option>
+                      <option selected>最近 7 天（默认）</option>
+                      <option>最近 30 天</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-agentmodel">新建 Agent 默认模型</label>
+                    <select class="select" id="set-agentmodel">
+                      <option selected>GPT-4o（OpenAI）</option>
+                      <option>Claude 3.5 Sonnet（Anthropic）</option>
+                      <option>Qwen-72B-Chat（阿里云）</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="stack-sm">
+                  <div class="row-between">
+                    <div><div class="cell-main fs-13">自动刷新监控数据</div><div class="cell-sub">运行监控与数据统计页面每 30 秒自动刷新一次</div></div>
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="自动刷新监控数据" aria-label="自动刷新监控数据"></button>
+                  </div>
+                  <div class="row-between">
+                    <div><div class="cell-main fs-13">保存检索测试历史</div><div class="cell-sub">知识库检索测试的查询记录保留在本地浏览器中</div></div>
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="保存检索测试历史" aria-label="保存检索测试历史"></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel settings-section" id="settings-security">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="shield"></span>账号安全</div><div class="panel-sub">查看当前登录会话并管理安全提醒，修改密码请前往个人中心</div></div></div>
+              <div class="panel-body">
+                <dl class="kv kv-cols-84 kv-sm">
+                  <dt>当前会话</dt><dd>2026-12-18 14:20 · 上海 · Chrome 131（本机）</dd>
+                  <dt>上次修改密码</dt><dd>2026-11-20 09:42</dd>
+                  <dt>新设备登录</dt><dd>2026-12-18 14:20 · 已通过密码校验</dd>
+                </dl>
+                <div class="divider"></div>
+                <div class="stack-sm">
+                  <div class="row-between">
+                    <div><div class="cell-main fs-13">新设备登录提醒</div><div class="cell-sub">在新设备或异地登录时向通知邮箱发送提醒</div></div>
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="新设备登录提醒" aria-label="新设备登录提醒"></button>
+                  </div>
+                  <div class="row-between">
+                    <div><div class="cell-main fs-13">密码到期提醒</div><div class="cell-sub">密码使用超过 90 天时提醒修改</div></div>
+                    <button type="button" class="switch" role="switch" aria-checked="false" data-switch data-switch-name="密码到期提醒" aria-label="密码到期提醒"></button>
+                  </div>
+                  <div class="row-between">
+                    <div><div class="cell-main fs-13">二次验证（MFA）</div><div class="cell-sub">登录时要求输入动态验证码，支持 TOTP 验证器应用</div></div>
+                    <button type="button" class="switch" role="switch" aria-checked="false" data-switch data-switch-name="二次验证" aria-label="二次验证"></button>
+                  </div>
+                </div>
+                <div class="callout mt-12"><span data-icon="info"></span><span>修改密码请前往 <a class="link" href="profile.html">个人中心</a>；角色与权限由管理员在角色管理中统一配置。</span></div>
+              </div>
+            </section>
+
+            <div class="row justify-end">
+              <button type="button" class="btn btn-ghost" data-toast="已取消本次修改（原型演示）">取消</button>
+              <button type="button" class="btn btn-primary" data-toast="个人设置已保存（原型演示）" data-tone="success"><span data-icon="save"></span>保存设置</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

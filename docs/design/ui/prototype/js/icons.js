@@ -87,7 +87,7 @@
 
   window.iconSvg = function (name, cls) {
     var body = ICONS[name] || ICONS['circle-check'];
-    var fill = name === 'logo' ? ' style="fill:currentColor;stroke:none"' : '';
-    return '<svg class="icon ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true"' + fill + '>' + body + '</svg>';
+    var filled = name === 'logo' ? ' icon-logo' : '';
+    return '<svg class="icon ' + (cls || '') + filled + '" viewBox="0 0 24 24" aria-hidden="true">' + body + '</svg>';
   };
 })();

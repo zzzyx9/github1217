@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="agent-create" data-required-perm="agent:list">
   <div class="app-shell">
@@ -96,13 +97,13 @@
             <section class="panel">
               <div class="panel-head">
                 <div><div class="panel-title"><span data-icon="file-text"></span>系统提示词</div><div class="panel-sub">支持 {{变量名}} 占位符与知识库上下文注入</div></div>
-                <a class="link" href="prompts.html" style="font-size:12px">从 Prompt 模板选择</a>
+                <a class="link fs-12" href="prompts.html">从 Prompt 模板选择</a>
               </div>
               <div class="panel-body">
                 <textarea class="textarea code" rows="6" aria-label="系统提示词">你是一名专业、耐心的客服顾问，代表辰光科技有限公司为用户提供服务。
 请优先依据知识库检索结果回答用户问题；若无法确认答案，请明确说明并引导用户转人工客服。
 涉及价格、退款、时效等敏感信息时，请先核对最新政策再回答。</textarea>
-                <div class="row-between" style="margin-top:8px">
+                <div class="row-between mt-8">
                   <span class="hint">提示：在模板中使用 {{knowledge}} 注入检索结果，使用 {{company}} 注入品牌名。</span>
                   <span class="hint num">168 字符</span>
                 </div>
@@ -116,23 +117,23 @@
               <div class="panel-body">
                 <div class="grid grid-2">
                   <div>
-                    <div class="label" style="margin-bottom:8px">知识库</div>
+                    <div class="label mb-8">知识库</div>
                     <div class="stack-sm">
                       <label class="check-row"><input type="checkbox" checked> 客服问答库 <span class="faint">· 1,567 分段</span></label>
                       <label class="check-row"><input type="checkbox" checked> 产品文档知识库 <span class="faint">· 3,420 分段</span></label>
                       <label class="check-row"><input type="checkbox"> 技术支持知识库 <span class="faint">· 索引中</span></label>
                     </div>
-                    <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>检索策略默认继承知识库配置（混合检索 · top_k=5 · 阈值 0.7）。</span></div>
+                    <div class="callout mt-12"><span data-icon="info"></span><span>检索策略默认继承知识库配置（混合检索 · top_k=5 · 阈值 0.7）。</span></div>
                   </div>
                   <div>
-                    <div class="label" style="margin-bottom:8px">工具</div>
+                    <div class="label mb-8">工具</div>
                     <div class="stack-sm">
                       <label class="check-row"><input type="checkbox" checked> 工单创建 <span class="tag">HTTP API</span></label>
                       <label class="check-row"><input type="checkbox" checked> 订单查询 <span class="tag">HTTP API</span></label>
                       <label class="check-row"><input type="checkbox"> 天气查询 <span class="tag">HTTP API</span></label>
                       <label class="check-row"><input type="checkbox"> 邮件发送 <span class="tag">HTTP API</span></label>
                     </div>
-                    <div class="hint" style="margin-top:12px"><a class="link" href="tools.html">前往工具管理 →</a></div>
+                    <div class="hint mt-12"><a class="link" href="tools.html">前往工具管理 →</a></div>
                   </div>
                 </div>
               </div>
@@ -173,12 +174,12 @@
                 <div class="entity">
                   <span class="tile tile-lg"><span data-icon="message"></span></span>
                   <div>
-                    <div class="cell-main" style="font-size:14px">智能客服 Agent</div>
+                    <div class="cell-main fs-14">智能客服 Agent</div>
                     <div class="cell-sub">对话型 · 尚未发布</div>
                   </div>
                 </div>
                 <div class="divider"></div>
-                <dl class="kv" style="grid-template-columns:88px 1fr;font-size:12.5px">
+                <dl class="kv kv-cols-88 kv-sm">
                   <dt>模型</dt><dd>GPT-4o</dd>
                   <dt>Temperature</dt><dd>0.7</dd>
                   <dt>最大 Tokens</dt><dd>2048</dd>
@@ -186,7 +187,7 @@
                   <dt>工具</dt><dd>2 个已启用</dd>
                   <dt>当前版本</dt><dd><span class="badge badge-outline">v1.0</span></dd>
                 </dl>
-                <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>发布后将生成 <b>v1.0</b> 版本快照，可随时回滚。</span></div>
+                <div class="callout mt-12"><span data-icon="info"></span><span>发布后将生成 <b>v1.0</b> 版本快照，可随时回滚。</span></div>
               </div>
             </section>
 
@@ -194,16 +195,16 @@
               <div class="panel-head"><div class="panel-title"><span data-icon="sliders"></span>发布设置</div></div>
               <div class="panel-body stack-sm">
                 <div class="row-between">
-                  <div><div class="cell-main" style="font-size:13px">发布后立即启用</div><div class="cell-sub">状态变为「运行中」</div></div>
-                  <button type="button" class="switch is-on" data-switch data-switch-name="立即启用" aria-label="发布后立即启用"></button>
+                  <div><div class="cell-main fs-13">发布后立即启用</div><div class="cell-sub">状态变为「运行中」</div></div>
+                  <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="立即启用" aria-label="发布后立即启用"></button>
                 </div>
                 <div class="row-between">
-                  <div><div class="cell-main" style="font-size:13px">记录调用审计</div><div class="cell-sub">写入审计日志与对话日志</div></div>
-                  <button type="button" class="switch is-on" data-switch data-switch-name="调用审计" aria-label="记录调用审计"></button>
+                  <div><div class="cell-main fs-13">记录调用审计</div><div class="cell-sub">写入审计日志与对话日志</div></div>
+                  <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="调用审计" aria-label="记录调用审计"></button>
                 </div>
                 <div class="row-between">
-                  <div><div class="cell-main" style="font-size:13px">敏感内容过滤</div><div class="cell-sub">启用平台默认安全策略</div></div>
-                  <button type="button" class="switch is-on" data-switch data-switch-name="敏感内容过滤" aria-label="敏感内容过滤"></button>
+                  <div><div class="cell-main fs-13">敏感内容过滤</div><div class="cell-sub">启用平台默认安全策略</div></div>
+                  <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="敏感内容过滤" aria-label="敏感内容过滤"></button>
                 </div>
                 <div class="divider"></div>
                 <button type="button" class="btn btn-primary btn-block" data-perm="agent:create" data-confirm="发布后将生成 v1.0 版本快照并启用该 Agent，确定创建并发布吗？" data-confirm-title="创建并发布 Agent" data-confirm-text="确认发布"><span data-icon="play"></span>创建并发布</button>

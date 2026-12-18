@@ -176,6 +176,18 @@ table {
   height: 22px;
 }
 
+.icon-xs {
+  display: inline;
+  width: 12px;
+  height: 12px;
+  vertical-align: -1px;
+}
+
+.icon-logo {
+  fill: currentColor;
+  stroke: none;
+}
+
 .num {
   font-family: var(--font-num);
   font-variant-numeric: tabular-nums;

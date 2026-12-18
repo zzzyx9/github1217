@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="knowledge-create" data-required-perm="knowledge:list">
   <div class="app-shell">
@@ -74,7 +75,7 @@
                     <span class="opt-desc">按标点断句后合并至目标长度，适合问答与对话类语料。</span>
                   </label>
                 </div>
-                <div class="form-grid" style="margin-top:16px">
+                <div class="form-grid mt-16">
                   <div class="field">
                     <label class="label" for="kb-chunk-size">分段长度（字符）</label>
                     <input class="input" id="kb-chunk-size" type="number" value="500" min="100" max="2000" step="50">
@@ -104,7 +105,7 @@
                     <span class="opt-desc">仅按向量相似度召回，适合语义表达多样、术语较少的语料。</span>
                   </label>
                 </div>
-                <div class="form-grid" style="margin-top:16px">
+                <div class="form-grid mt-16">
                   <div class="field">
                     <div class="row-between"><label class="label" for="kb-topk">召回数量 top_k</label><span class="num" id="topk-val">5</span></div>
                     <input class="range" id="kb-topk" type="range" min="1" max="20" step="1" value="5" data-range-output="#topk-val">
@@ -126,10 +127,10 @@
               <div class="panel-body">
                 <div class="entity">
                   <span class="tile tile-lg"><span data-icon="book"></span></span>
-                  <div><div class="cell-main" style="font-size:14px">产品文档知识库</div><div class="cell-sub">空 · 等待上传文档</div></div>
+                  <div><div class="cell-main fs-14">产品文档知识库</div><div class="cell-sub">空 · 等待上传文档</div></div>
                 </div>
                 <div class="divider"></div>
-                <dl class="kv" style="grid-template-columns:82px 1fr;font-size:12.5px">
+                <dl class="kv kv-cols-82 kv-sm">
                   <dt>Embedding</dt><dd>text-embedding-3-large</dd>
                   <dt>分段方式</dt><dd>按段落分段</dd>
                   <dt>分段长度</dt><dd class="num">500 字符 / 重叠 50</dd>
@@ -144,12 +145,12 @@
               <div class="panel-head"><div class="panel-title"><span data-icon="workflow"></span>处理后流程</div></div>
               <div class="panel-body">
                 <div class="timeline">
-                  <div class="timeline-item"><div class="cell-main" style="font-size:13px">上传文档</div><div class="cell-sub">MIME 白名单校验并存入 MinIO</div></div>
-                  <div class="timeline-item"><div class="cell-main" style="font-size:13px">文本解析</div><div class="cell-sub">后台任务提取文本与元数据</div></div>
-                  <div class="timeline-item"><div class="cell-main" style="font-size:13px">自动分段</div><div class="cell-sub">按分段策略切分并保留重叠</div></div>
-                  <div class="timeline-item"><div class="cell-main" style="font-size:13px">向量入库</div><div class="cell-sub">Embedding 后写入向量索引</div></div>
+                  <div class="timeline-item"><div class="cell-main fs-13">上传文档</div><div class="cell-sub">MIME 白名单校验并存入 MinIO</div></div>
+                  <div class="timeline-item"><div class="cell-main fs-13">文本解析</div><div class="cell-sub">后台任务提取文本与元数据</div></div>
+                  <div class="timeline-item"><div class="cell-main fs-13">自动分段</div><div class="cell-sub">按分段策略切分并保留重叠</div></div>
+                  <div class="timeline-item"><div class="cell-main fs-13">向量入库</div><div class="cell-sub">Embedding 后写入向量索引</div></div>
                 </div>
-                <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>解析失败的文档可在文档列表中点击「重试」，无需重新上传。</span></div>
+                <div class="callout mt-12"><span data-icon="info"></span><span>解析失败的文档可在文档列表中点击「重试」，无需重新上传。</span></div>
               </div>
             </section>
           </aside>

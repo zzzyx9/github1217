@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="tool-create" data-required-perm="tool:list">
   <div class="app-shell">
@@ -47,7 +48,7 @@
                     <span class="hint">描述会作为 function.description 提供给模型，建议明确输入与返回内容。</span>
                   </div>
                 </div>
-                <div class="label" style="margin:14px 0 8px">工具类型</div>
+                <div class="label mt-14 mb-8">工具类型</div>
                 <div class="option-grid">
                   <label class="option-card">
                     <input type="radio" name="tool-type" checked>
@@ -87,7 +88,7 @@
                   </div>
                   <div class="field span-2">
                     <label class="label" for="t-url">请求地址 <span class="req">*</span></label>
-                    <input class="input mono" id="t-url" type="text" value="https://api.weather.example.com/v1/current" style="font-size:12px">
+                    <input class="input mono fs-12" id="t-url" type="text" value="https://api.weather.example.com/v1/current">
                     <span class="hint">支持在 URL 中使用 {{参数名}} 占位符，例如 ?city={{city}}。</span>
                   </div>
                   <div class="field span-2">
@@ -96,7 +97,7 @@
 Content-Type: application/json</textarea>
                   </div>
                 </div>
-                <div class="callout" style="margin-top:12px"><span data-icon="lock"></span><span>密钥请在「系统配置 · 环境变量」中维护，此处使用 {{secrets.xxx}} 引用，避免明文写入配置。</span></div>
+                <div class="callout mt-12"><span data-icon="lock"></span><span>密钥请在「系统配置 · 环境变量」中维护，此处使用 {{secrets.xxx}} 引用，避免明文写入配置。</span></div>
               </div>
             </section>
 
@@ -133,9 +134,9 @@ Content-Type: application/json</textarea>
   "date": "2026-12-18"
 }</textarea>
                 </div>
-                <button type="button" class="btn btn-soft btn-block" style="margin-top:10px" data-toast="测试调用成功，耗时 320 ms（原型演示）" data-tone="success"><span data-icon="play"></span>执行测试</button>
+                <button type="button" class="btn btn-soft btn-block mt-10" data-toast="测试调用成功，耗时 320 ms（原型演示）" data-tone="success"><span data-icon="play"></span>执行测试</button>
                 <div class="divider"></div>
-                <div class="label" style="margin-bottom:6px">返回结果</div>
+                <div class="label mb-6">返回结果</div>
                 <div class="code-block dark"><span class="code-dim">// HTTP 200 · 320 ms</span>
 {
   <span class="code-key">"city"</span>: <span class="code-str">"上海"</span>,
@@ -150,16 +151,16 @@ Content-Type: application/json</textarea>
               <div class="panel-head"><div class="panel-title"><span data-icon="shield"></span>安全设置</div></div>
               <div class="panel-body stack-sm">
                 <div class="row-between">
-                  <div><div class="cell-main" style="font-size:13px">要求 Agent 确认后调用</div><div class="cell-sub">涉及写操作时建议开启</div></div>
-                  <button type="button" class="switch" data-switch data-switch-name="调用确认" aria-label="要求调用确认"></button>
+                  <div><div class="cell-main fs-13">要求 Agent 确认后调用</div><div class="cell-sub">涉及写操作时建议开启</div></div>
+                  <button type="button" class="switch" role="switch" aria-checked="false" data-switch data-switch-name="调用确认" aria-label="要求调用确认"></button>
                 </div>
                 <div class="row-between">
-                  <div><div class="cell-main" style="font-size:13px">记录调用日志</div><div class="cell-sub">写入审计日志与统计</div></div>
-                  <button type="button" class="switch is-on" data-switch data-switch-name="调用日志" aria-label="记录调用日志"></button>
+                  <div><div class="cell-main fs-13">记录调用日志</div><div class="cell-sub">写入审计日志与统计</div></div>
+                  <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="调用日志" aria-label="记录调用日志"></button>
                 </div>
                 <div class="row-between">
-                  <div><div class="cell-main" style="font-size:13px">失败自动重试</div><div class="cell-sub">最多重试 2 次，指数退避</div></div>
-                  <button type="button" class="switch is-on" data-switch data-switch-name="失败重试" aria-label="失败自动重试"></button>
+                  <div><div class="cell-main fs-13">失败自动重试</div><div class="cell-sub">最多重试 2 次，指数退避</div></div>
+                  <button type="button" class="switch is-on" role="switch" aria-checked="true" data-switch data-switch-name="失败重试" aria-label="失败自动重试"></button>
                 </div>
               </div>
             </section>

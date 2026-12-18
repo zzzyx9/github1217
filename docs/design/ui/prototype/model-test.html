@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="model-test" data-required-perm="model:list">
   <div class="app-shell">
@@ -42,7 +43,7 @@
                   <label class="label" for="model-prompt">用户消息</label>
                   <textarea class="textarea" id="model-prompt" rows="5">请用三句话介绍辰光 Agent 平台的 RBAC 权限设计，并说明 401 与 403 的区别。</textarea>
                 </div>
-                <div class="form-grid" style="margin-top:14px">
+                <div class="form-grid mt-14">
                   <div class="field">
                     <div class="row-between"><label class="label" for="model-temp">Temperature</label><span class="num" id="model-temp-val">0.7</span></div>
                     <input class="range" id="model-temp" type="range" min="0" max="1" step="0.1" value="0.7" data-range-output="#model-temp-val">
@@ -52,7 +53,7 @@
                     <input class="input" id="model-maxtokens" type="number" value="1024" step="128">
                   </div>
                 </div>
-                <div class="row-between" style="margin-top:14px">
+                <div class="row-between mt-14">
                   <span class="hint">测试请求将通过供应商端点直连模型，不会写入对话日志。</span>
                   <button type="button" class="btn btn-primary" id="model-run"><span data-icon="play"></span>开始生成</button>
                 </div>
@@ -65,7 +66,7 @@
                 <span class="badge badge-success"><i class="dot"></i>200 OK</span>
               </div>
               <div class="panel-body" id="model-output">
-                <div class="msg-bubble" style="background:#f7fbff;border-color:#dbe8f6;color:var(--ink-2)">辰光 Agent 采用「用户 → 角色 → 权限码」三层 RBAC 模型：用户通过角色获得权限码，接口以 <code>require_permission("模块:操作")</code> 声明所需权限，超管直接放行，支持「模块:*」通配码。认证失败返回 HTTP 401 并清除本地 token 跳转登录页；已登录但权限不足返回 HTTP 403，前端提示「无权限」但保留登录态与当前页面。</div>
+                <div class="msg-bubble msg-bubble-plain">辰光 Agent 采用「用户 → 角色 → 权限码」三层 RBAC 模型：用户通过角色获得权限码，接口以 <code>require_permission("模块:操作")</code> 声明所需权限，超管直接放行，支持「模块:*」通配码。认证失败返回 HTTP 401 并清除本地 token 跳转登录页；已登录但权限不足返回 HTTP 403，前端提示「无权限」但保留登录态与当前页面。</div>
                 <div class="msg-meta"><span>首字延迟 420 ms</span><span>·</span><span>总耗时 1.32 s</span><span>·</span><span>输入 286 tokens</span><span>·</span><span>输出 112 tokens</span></div>
               </div>
             </section>
@@ -75,7 +76,7 @@
             <section class="panel">
               <div class="panel-head"><div class="panel-title"><span data-icon="activity"></span>调用指标</div></div>
               <div class="panel-body">
-                <dl class="kv" style="grid-template-columns:88px 1fr;font-size:12.5px">
+                <dl class="kv kv-cols-88 kv-sm">
                   <dt>首字延迟</dt><dd class="num">420 ms</dd>
                   <dt>总耗时</dt><dd class="num">1.32 s</dd>
                   <dt>输入 Tokens</dt><dd class="num">286</dd>
@@ -88,7 +89,7 @@
 
             <section class="panel">
               <div class="panel-head"><div class="panel-title"><span data-icon="clock"></span>最近测试记录</div></div>
-              <div class="panel-body" style="padding-top:6px">
+              <div class="panel-body pt-6">
                 <div class="debug-step">
                   <i class="debug-dot teal"></i>
                   <div class="debug-main"><div class="debug-title">RBAC 权限设计介绍</div><div class="debug-desc">1.32 s · 112 tokens · 成功</div></div>

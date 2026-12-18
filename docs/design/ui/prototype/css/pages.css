@@ -458,6 +458,10 @@
   color: var(--ink);
 }
 
+.rank-metric .m-val.is-sm {
+  font-size: 12px;
+}
+
 .rank-metric .m-label {
   font-size: 11px;
   color: var(--faint);
@@ -596,6 +600,12 @@
   color: #fff;
 }
 
+.msg-bubble-plain {
+  background: #f7fbff;
+  border-color: #dbe8f6;
+  color: var(--ink-2);
+}
+
 .msg-meta {
   margin-top: 6px;
   display: flex;
@@ -630,6 +640,10 @@
   display: flex;
   align-items: flex-end;
   gap: 8px;
+}
+
+.input-row .btn-tall {
+  height: 42px;
 }
 
 .chat-composer textarea {
@@ -927,6 +941,15 @@
   padding: 2px 6px;
 }
 
+.var-row .var-name-wide {
+  width: 120px;
+  text-align: center;
+}
+
+.var-row .select.var-type {
+  width: 96px;
+}
+
 .var-row .input,
 .var-row .select {
   height: 30px;
@@ -942,6 +965,16 @@
   line-height: 1.8;
   color: var(--ink-2);
   white-space: pre-wrap;
+}
+
+.preview-bubble-scroll {
+  max-height: 460px;
+  overflow: auto;
+}
+
+.code-block-scroll {
+  max-height: 330px;
+  overflow: auto;
 }
 
 .preview-bubble .hl {
@@ -1040,6 +1073,15 @@
   font-size: 16px;
   font-weight: 600;
   color: var(--ink);
+}
+
+.kb-stat .s-val-sm {
+  font-size: 14px;
+}
+
+.kb-head .mono-mark {
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .kb-stat .s-label {
@@ -1390,6 +1432,10 @@
   stroke: #2d84ee;
 }
 
+.score-stars-tight {
+  font-size: 0;
+}
+
 /* Analytics */
 
 .eval-dim {
@@ -1570,6 +1616,17 @@
   flex: none;
 }
 
+.perm-check.perm-card {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.perm-check.perm-card .p-name {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
 .perm-check .code-chip {
   height: 20px;
   font-size: 10.5px;
@@ -1637,6 +1694,8 @@
 }
 
 .settings-nav {
+  position: sticky;
+  top: 72px;
   padding: 8px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -1675,6 +1734,10 @@
   height: 15px;
 }
 
+.settings-section {
+  scroll-margin-top: 72px;
+}
+
 .settings-section + .settings-section {
   margin-top: 14px;
 }
@@ -1702,6 +1765,11 @@
   width: 52px;
   height: 52px;
   font-size: 19px;
+}
+
+.profile-head .profile-info {
+  flex: 1;
+  min-width: 0;
 }
 
 .profile-name {
@@ -1815,6 +1883,10 @@
 
   .settings-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-nav {
+    position: static;
   }
 
   .auth-features {

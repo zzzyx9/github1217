@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="profile">
   <div class="app-shell">
@@ -20,6 +21,9 @@
             <h1>个人中心</h1>
             <p class="desc">管理您的个人资料与账号安全，查看当前账号的角色与权限概况。</p>
           </div>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="settings.html"><span data-icon="sliders"></span>个人设置</a>
+          </div>
         </div>
 
         <div class="grid grid-main-side">
@@ -28,7 +32,7 @@
               <div class="panel-body">
                 <div class="profile-head">
                   <span class="avatar">管</span>
-                  <div style="flex:1;min-width:0">
+                  <div class="flex-1 min-w-0">
                     <div class="row-wrap">
                       <span class="profile-name">系统管理员</span>
                       <span class="badge badge-info"><i class="dot"></i>超级管理员</span>
@@ -69,7 +73,7 @@
             </section>
 
             <section class="panel">
-              <div class="panel-head"><div><div class="panel-title"><span data-icon="lock"></span>修改密码</span><div class="panel-sub">密码使用 bcrypt 哈希存储，不可逆</div></div></div>
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="lock"></span>修改密码</div><div class="panel-sub">密码使用 bcrypt 哈希存储，不可逆</div></div></div>
               <div class="panel-body">
                 <div class="form-grid">
                   <div class="field span-2">
@@ -96,7 +100,7 @@
             <section class="panel panel-accent">
               <div class="panel-head"><div class="panel-title"><span data-icon="shield-check"></span>账号与权限</div></div>
               <div class="panel-body">
-                <dl class="kv" style="grid-template-columns:84px 1fr;font-size:12.5px">
+                <dl class="kv kv-cols-84 kv-sm">
                   <dt>用户名</dt><dd>admin</dd>
                   <dt>角色</dt><dd><span class="badge badge-outline">admin</span> <span class="faint">管理员</span></dd>
                   <dt>权限数</dt><dd class="num">58 / 58</dd>
@@ -104,13 +108,13 @@
                   <dt>创建时间</dt><dd>2026-11-01</dd>
                   <dt>上次登录</dt><dd>2026-12-18 14:20</dd>
                 </dl>
-                <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>当前账号为超级管理员，可访问全部接口与页面。权限变更由角色统一管理。</span></div>
+                <div class="callout mt-12"><span data-icon="info"></span><span>当前账号为超级管理员，可访问全部接口与页面。权限变更由角色统一管理。</span></div>
               </div>
             </section>
 
             <section class="panel">
-              <div class="panel-head"><div class="panel-title"><span data-icon="clock"></span>最近操作</div><a class="link" href="system-audit.html" style="font-size:12px">审计日志</a></div>
-              <div class="panel-body" style="padding-top:6px">
+              <div class="panel-head"><div class="panel-title"><span data-icon="clock"></span>最近操作</div><a class="link fs-12" href="system-audit.html">审计日志</a></div>
+              <div class="panel-body pt-6">
                 <div class="debug-step">
                   <i class="debug-dot teal"></i>
                   <div class="debug-main"><div class="debug-title">发布 智能客服 Agent v1.2</div><div class="debug-desc">Agent 管理 · 14:05</div></div>
@@ -129,9 +133,10 @@
             <section class="panel">
               <div class="panel-head"><div class="panel-title"><span data-icon="link"></span>快捷入口</div></div>
               <div class="panel-body stack-sm">
-                <a class="btn btn-ghost btn-block" style="justify-content:flex-start" href="system-settings.html"><span data-icon="settings"></span>系统配置</a>
-                <a class="btn btn-ghost btn-block" style="justify-content:flex-start" href="system-roles.html"><span data-icon="shield"></span>角色与权限</a>
-                <a class="btn btn-ghost btn-block" style="justify-content:flex-start" href="login.html"><span data-icon="logout"></span>退出登录</a>
+                <a class="btn btn-ghost btn-block justify-start" href="settings.html"><span data-icon="sliders"></span>个人设置</a>
+                <a class="btn btn-ghost btn-block justify-start" href="system-settings.html"><span data-icon="settings"></span>系统配置</a>
+                <a class="btn btn-ghost btn-block justify-start" href="system-roles.html"><span data-icon="shield"></span>角色与权限</a>
+                <a class="btn btn-ghost btn-block justify-start" href="login.html"><span data-icon="logout"></span>退出登录</a>
               </div>
             </section>
           </aside>

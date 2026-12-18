@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="knowledge-detail" data-required-perm="knowledge:list">
   <div class="app-shell">
@@ -43,10 +44,10 @@
             <section class="panel">
               <div class="panel-body">
                 <div class="grid grid-4">
-                  <div><div class="cell-sub">文档数量</div><div class="stat-value">156</div><div class="cell-sub" style="margin-top:4px">4 个解析中 / 失败</div></div>
-                  <div><div class="cell-sub">分段数量</div><div class="stat-value">3,420</div><div class="cell-sub" style="margin-top:4px">平均 21.9 段 / 文档</div></div>
-                  <div><div class="cell-sub">关联 Agent</div><div class="stat-value">3</div><div class="cell-sub" style="margin-top:4px">智能客服等</div></div>
-                  <div><div class="cell-sub">存储占用</div><div class="stat-value">245.6<small>MB</small></div><div class="cell-sub" style="margin-top:4px">MinIO · knowledge-docs</div></div>
+                  <div><div class="cell-sub">文档数量</div><div class="stat-value">156</div><div class="cell-sub mt-4">4 个解析中 / 失败</div></div>
+                  <div><div class="cell-sub">分段数量</div><div class="stat-value">3,420</div><div class="cell-sub mt-4">平均 21.9 段 / 文档</div></div>
+                  <div><div class="cell-sub">关联 Agent</div><div class="stat-value">3</div><div class="cell-sub mt-4">智能客服等</div></div>
+                  <div><div class="cell-sub">存储占用</div><div class="stat-value">245.6<small>MB</small></div><div class="cell-sub mt-4">MinIO · knowledge-docs</div></div>
                 </div>
               </div>
             </section>
@@ -54,7 +55,7 @@
             <section class="panel">
               <div class="panel-head">
                 <div><div class="panel-title"><span data-icon="file-text"></span>最近文档</div><div class="panel-sub">最近上传与处理结果</div></div>
-                <a class="link" href="knowledge-documents.html" style="font-size:12px">全部文档</a>
+                <a class="link fs-12" href="knowledge-documents.html">全部文档</a>
               </div>
               <div class="table-wrap">
                 <table class="table">
@@ -86,21 +87,21 @@
             <section class="panel">
               <div class="panel-head">
                 <div><div class="panel-title"><span data-icon="sliders"></span>分段与检索配置</div><div class="panel-sub">影响该知识库下所有文档的解析与召回</div></div>
-                <a class="link" href="knowledge-create.html?mode=edit" style="font-size:12px">编辑配置</a>
+                <a class="link fs-12" href="knowledge-create.html?mode=edit">编辑配置</a>
               </div>
               <div class="panel-body">
                 <div class="grid grid-2">
                   <div>
-                    <div class="label" style="margin-bottom:8px">分段策略</div>
-                    <dl class="kv" style="grid-template-columns:96px 1fr;font-size:12.5px">
+                    <div class="label mb-8">分段策略</div>
+                    <dl class="kv kv-cols-96 kv-sm">
                       <dt>分段方式</dt><dd>按段落分段（paragraph）</dd>
                       <dt>分段长度</dt><dd class="num">500 字符</dd>
                       <dt>重叠长度</dt><dd class="num">50 字符</dd>
                     </dl>
                   </div>
                   <div>
-                    <div class="label" style="margin-bottom:8px">检索策略</div>
-                    <dl class="kv" style="grid-template-columns:96px 1fr;font-size:12.5px">
+                    <div class="label mb-8">检索策略</div>
+                    <dl class="kv kv-cols-96 kv-sm">
                       <dt>检索方式</dt><dd>混合检索（hybrid）</dd>
                       <dt>召回数量</dt><dd class="num">top_k = 5</dd>
                       <dt>相似度阈值</dt><dd class="num">0.70</dd>
@@ -115,7 +116,7 @@
             <section class="panel panel-accent">
               <div class="panel-head"><div class="panel-title"><span data-icon="cpu"></span>Embedding 模型</div><span class="badge badge-success"><i class="dot"></i>已就绪</span></div>
               <div class="panel-body">
-                <dl class="kv" style="grid-template-columns:76px 1fr;font-size:12.5px">
+                <dl class="kv kv-cols-76 kv-sm">
                   <dt>模型</dt><dd class="mono">text-embedding-3-large</dd>
                   <dt>向量维度</dt><dd class="num">3072</dd>
                   <dt>相似度</dt><dd>余弦相似度（cosine）</dd>
@@ -127,15 +128,15 @@
             <section class="panel">
               <div class="panel-head"><div class="panel-title"><span data-icon="bot"></span>关联 Agent</div><span class="badge badge-outline">3</span></div>
               <div class="panel-body stack-sm">
-                <div class="list-row" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px">
+                <div class="list-row list-row-boxed">
                   <span class="tile"><span data-icon="message"></span></span>
                   <div class="list-main"><div class="list-title"><a href="agent-detail.html">智能客服 Agent</a></div><div class="list-sub">v1.2 · 运行中</div></div>
                 </div>
-                <div class="list-row" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px">
+                <div class="list-row list-row-boxed">
                   <span class="tile tile-cyan"><span data-icon="workflow"></span></span>
                   <div class="list-main"><div class="list-title">售后工单 Agent</div><div class="list-sub">v1.0 · 运行中</div></div>
                 </div>
-                <div class="list-row" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px">
+                <div class="list-row list-row-boxed">
                   <span class="tile tile-slate"><span data-icon="compass"></span></span>
                   <div class="list-main"><div class="list-title">实施助手 Agent</div><div class="list-sub">v0.9 · 草稿</div></div>
                 </div>
@@ -145,7 +146,7 @@
             <section class="panel">
               <div class="panel-head"><div class="panel-title"><span data-icon="info"></span>知识库信息</div></div>
               <div class="panel-body">
-                <dl class="kv" style="grid-template-columns:76px 1fr;font-size:12.5px">
+                <dl class="kv kv-cols-76 kv-sm">
                   <dt>创建人</dt><dd>admin</dd>
                   <dt>创建时间</dt><dd>2026-11-15 08:30</dd>
                   <dt>最近更新</dt><dd>2026-12-18 11:20</dd>

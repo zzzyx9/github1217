@@ -62,7 +62,8 @@ const PAGES = [
   ['system-alerts.html', '35-system-alerts'],
   ['system-settings.html', '36-system-settings'],
   ['profile.html', '37-profile'],
-  ['forbidden.html', '38-forbidden']
+  ['settings.html', '38-settings'],
+  ['forbidden.html', '39-forbidden']
 ];
 
 const VIEWPORT_WIDTH = 1440;

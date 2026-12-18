@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="system-audit" data-required-perm="system:audit">
   <div class="app-shell">
@@ -36,7 +37,7 @@
               <input class="input" type="search" placeholder="搜索操作人、操作对象或详情" data-list-search aria-label="搜索审计日志">
             </div>
             <span class="spacer"></span>
-            <select class="select" data-list-select="module" aria-label="按模块筛选" style="width:150px">
+            <select class="select w-150" data-list-select="module" aria-label="按模块筛选">
               <option value="all">全部模块</option>
               <option value="认证">认证</option>
               <option value="角色管理">角色管理</option>
@@ -47,7 +48,7 @@
               <option value="工具管理">工具管理</option>
               <option value="数据统计">数据统计</option>
             </select>
-            <span class="muted" style="font-size:12px">共 10 条记录</span>
+            <span class="muted fs-12">共 10 条记录</span>
           </div>
           <div class="table-wrap">
             <table class="table">

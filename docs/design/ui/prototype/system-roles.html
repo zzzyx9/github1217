@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body data-page="system-roles" data-required-perm="role:list">
   <div class="app-shell">
@@ -33,18 +34,18 @@
             </div>
             <div class="panel-body">
               <div class="role-list" data-render="roleList"></div>
-              <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>超级管理员（is_superuser）绕过一切权限校验；<code class="mono">admin</code> 角色已逐项授予 58 个权限码。</span></div>
+              <div class="callout mt-12"><span data-icon="info"></span><span>超级管理员（is_superuser）绕过一切权限校验；<code class="mono">admin</code> 角色已逐项授予 58 个权限码。</span></div>
             </div>
           </section>
 
           <section class="panel">
             <div class="panel-head">
-              <div class="row" data-render="roleHead" style="gap:10px"></div>
-              <span class="row"><span class="muted" style="font-size:12px">已选权限</span><span class="badge badge-info num" id="rolePermCount">58 / 58</span></span>
+              <div class="row gap-10" data-render="roleHead"></div>
+              <span class="row"><span class="muted fs-12">已选权限</span><span class="badge badge-info num" id="rolePermCount">58 / 58</span></span>
             </div>
             <div class="panel-body">
               <div class="grid grid-2" data-render="rolePermMatrix"></div>
-              <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>预置角色：<code class="mono">admin</code>（全部权限）、<code class="mono">operator</code>（12 项只读权限）；<code class="mono">developer</code> 与 <code class="mono">auditor</code> 为自定义角色示例。</span></div>
+              <div class="callout mt-12"><span data-icon="info"></span><span>预置角色：<code class="mono">admin</code>（全部权限）、<code class="mono">operator</code>（12 项只读权限）；<code class="mono">developer</code> 与 <code class="mono">auditor</code> 为自定义角色示例。</span></div>
             </div>
           </section>
         </div>
