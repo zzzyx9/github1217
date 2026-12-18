@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>版本历史 · 客服对话模板 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="prompt-versions" data-required-perm="prompt:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="prompt-create.html"><span data-icon="arrow-left"></span>返回 Prompt 编辑</a>
+        <div class="page-head">
+          <div>
+            <div class="title-row">
+              <h1>版本历史</h1>
+              <span class="badge badge-outline">客服对话模板</span>
+              <span class="code-chip">v2.3</span>
+            </div>
+            <p class="desc">每次发布生成新的语义化版本快照，可查看内容快照并回滚到历史版本。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-toast="原型演示：选择两个版本进行内容对比"><span data-icon="git-branch"></span>版本对比</button>
+            <button type="button" class="btn btn-primary" data-perm="prompt:publish" data-confirm="发布后将生成新版本 v2.4 并设为当前版本。" data-confirm-title="发布新版本" data-confirm-text="确认发布"><span data-icon="upload"></span>发布新版本</button>
+          </div>
+        </div>
+
+        <div class="grid grid-main-side">
+          <section class="panel">
+            <div class="panel-head">
+              <div><div class="panel-title"><span data-icon="git-branch"></span>版本列表</div><div class="panel-sub">共 4 个版本 · 最近更新 2026-12-18 10:20</div></div>
+            </div>
+            <div class="panel-body">
+              <div class="version-list">
+                <div class="version-card is-selected is-current" role="button" tabindex="0">
+                  <span class="v-badge">v2.3</span>
+                  <div class="v-main">
+                    <div class="v-title">v2.3 <span class="badge badge-success"><i class="dot"></i>当前版本</span></div>
+                    <div class="v-meta">2026-12-18 10:20 · 发布人 admin</div>
+                    <div class="v-note">增加「无法回答时引导转人工」约束，优化变量默认值说明。</div>
+                  </div>
+                </div>
+                <div class="version-card" role="button" tabindex="0">
+                  <span class="v-badge">v2.2</span>
+                  <div class="v-main">
+                    <div class="v-title">v2.2</div>
+                    <div class="v-meta">2026-12-08 15:12 · 发布人 zhangsan</div>
+                    <div class="v-note">引入 {{knowledge}} 检索上下文占位符，调整回答长度限制。</div>
+                  </div>
+                </div>
+                <div class="version-card" role="button" tabindex="0">
+                  <span class="v-badge">v2.1</span>
+                  <div class="v-main">
+                    <div class="v-title">v2.1</div>
+                    <div class="v-meta">2026-11-26 09:40 · 发布人 admin</div>
+                    <div class="v-note">补充多轮对话记忆说明，统一敬语风格。</div>
+                  </div>
+                </div>
+                <div class="version-card" role="button" tabindex="0">
+                  <span class="v-badge">v2.0</span>
+                  <div class="v-main">
+                    <div class="v-title">v2.0</div>
+                    <div class="v-meta">2026-11-10 14:05 · 发布人 admin</div>
+                    <div class="v-note">重构模板结构：角色设定 / 约束 / 输出格式三段式。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="stack">
+            <section class="panel panel-accent">
+              <div class="panel-head">
+                <div><div class="panel-title">v2.3 内容快照</div><div class="panel-sub">发布于 2026-12-18 10:20 · 4 个变量</div></div>
+                <button type="button" class="btn btn-warn btn-sm" data-perm="prompt:rollback" data-confirm="回滚后，当前模板内容将恢复为 v2.3 的内容并生成一条回滚记录。" data-confirm-title="回滚到 v2.3" data-confirm-text="确认回滚"><span data-icon="rotate-ccw" data-icon-class="icon-sm"></span>回滚到此版本</button>
+              </div>
+              <div class="panel-body">
+                <div class="code-block" style="max-height:330px;overflow:auto">你是一名专业、耐心的客服顾问，代表 {{company}} 为用户提供服务。
+
+## 角色与语气
+- 使用礼貌、简洁的中文回答，避免使用内部术语
+- 面对 {{user_type}} 用户时，调整解释的详细程度
+
+## 回答约束
+1. 优先依据以下知识库内容回答：
+{{knowledge}}
+2. 若知识库中没有相关信息，请明确说明并引导用户转人工客服
+3. 涉及价格、退款、时效等敏感信息时，必须核对 {{policy_version}} 后再回答
+
+## 输出格式
+- 先给出直接结论，再补充必要步骤
+- 步骤不超过 5 条，使用有序列表
+- 结尾询问用户是否还有其他问题</div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><div class="panel-title">变更摘要</div><div class="panel-sub">v2.2 → v2.3</div></div></div>
+              <div class="panel-body">
+                <div class="diff-row"><span class="d-key">变量</span><span class="diff-old">3 个变量</span><span class="diff-new">新增 {{policy_version}}</span></div>
+                <div class="diff-row"><span class="d-key">兜底策略</span><span class="diff-old">直接回答「不知道」</span><span class="diff-new">明确说明并引导转人工</span></div>
+                <div class="diff-row"><span class="d-key">输出格式</span><span class="diff-old">步骤不超过 7 条</span><span class="diff-new">步骤不超过 5 条</span></div>
+                <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>版本快照不可修改；如需调整请发布新版本，回滚操作会记录到审计日志。</span></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

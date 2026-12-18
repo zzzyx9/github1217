@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运行监控 · 智能客服 Agent · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="agent-monitor" data-required-perm="agent:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="agent-detail.html"><span data-icon="arrow-left"></span>返回 Agent 详情</a>
+        <div class="page-head">
+          <div>
+            <div class="title-row">
+              <h1>运行监控</h1>
+              <span class="badge badge-success"><i class="dot"></i>智能客服 Agent</span>
+              <span class="code-chip">v1.2</span>
+            </div>
+            <p class="desc">实时观察调用量、延迟与错误分布，快速定位异常时段。</p>
+          </div>
+          <div class="page-actions">
+            <div class="segmented" aria-label="时间范围">
+              <button type="button" data-toast="原型演示：今日数据">今日</button>
+              <button type="button" class="is-active">近 24 小时</button>
+              <button type="button" data-toast="原型演示：近 7 天数据">近 7 天</button>
+            </div>
+            <button type="button" class="btn btn-ghost" data-toast="监控报表已导出（原型演示）" data-tone="success"><span data-icon="download"></span>导出</button>
+          </div>
+        </div>
+
+        <nav class="tabs" aria-label="Agent 页面导航">
+          <a class="tab" href="agent-detail.html">概览</a>
+          <a class="tab" href="agent-versions.html">版本管理</a>
+          <a class="tab is-active" href="agent-monitor.html">运行监控</a>
+          <a class="tab" href="agent-test.html">在线测试</a>
+        </nav>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">近 24 小时调用量</span><span class="stat-icon" data-icon="activity"></span></div>
+            <div class="stat-value">12,847</div>
+            <div class="stat-foot"><span class="delta up"><span data-icon="trend-up" data-icon-class="icon-sm"></span>12.5%</span><span>较昨日</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">成功率</span><span class="stat-icon" data-icon="circle-check"></span></div>
+            <div class="stat-value">98.5<small>%</small></div>
+            <div class="stat-foot"><span class="delta up"><span data-icon="trend-up" data-icon-class="icon-sm"></span>0.4%</span><span>较昨日</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">P95 延迟</span><span class="stat-icon" data-icon="clock"></span></div>
+            <div class="stat-value">2.7<small>s</small></div>
+            <div class="stat-foot"><span class="delta up"><span data-icon="trend-down" data-icon-class="icon-sm"></span>8.2%</span><span>较昨日（下降）</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">错误率</span><span class="stat-icon" data-icon="alert-triangle"></span></div>
+            <div class="stat-value">0.6<small>%</small></div>
+            <div class="stat-foot"><span class="delta up"><span data-icon="trend-down" data-icon-class="icon-sm"></span>0.2%</span><span>较昨日（下降）</span></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 mt-14">
+          <section class="panel">
+            <div class="panel-head">
+              <div><div class="panel-title">分时调用量</div><div class="panel-sub">近 24 小时 · 每 2 小时聚合</div></div>
+              <span class="badge badge-info">峰值 14:00 · 1,460 次</span>
+            </div>
+            <div class="panel-body" style="padding:12px 16px">
+              <div class="chart-box" data-chart="monitorCalls"></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <div><div class="panel-title">响应延迟</div><div class="panel-sub">P50 / P95 端到端延迟</div></div>
+            </div>
+            <div class="panel-body" style="padding:12px 16px">
+              <div class="chart-box" data-chart="monitorLatency"></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel mt-14">
+          <div class="panel-head">
+            <div><div class="panel-title"><span data-icon="alert-triangle"></span>最近错误记录</div><div class="panel-sub">近 24 小时共 14 次错误，已自动重试 9 次</div></div>
+            <a class="link" href="conversations.html" style="font-size:12px">查看失败会话</a>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>时间</th><th>错误类型</th><th>说明</th><th>请求 ID</th><th>处理结果</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="muted num">14:26:08</td>
+                  <td><span class="badge badge-warn"><i class="dot"></i>模型超时</span></td>
+                  <td>GPT-4o 上游响应超过 30s</td>
+                  <td class="mono muted">req_7f2a91c4</td>
+                  <td>自动重试成功</td>
+                </tr>
+                <tr>
+                  <td class="muted num">11:42:37</td>
+                  <td><span class="badge badge-warn"><i class="dot"></i>工具调用失败</span></td>
+                  <td>工单查询返回 504 Gateway Timeout</td>
+                  <td class="mono muted">req_3c81b0de</td>
+                  <td>已降级为纯知识库回答</td>
+                </tr>
+                <tr>
+                  <td class="muted num">09:18:52</td>
+                  <td><span class="badge badge-neutral"><i class="dot"></i>上下文超长</span></td>
+                  <td>单会话累计 Token 超过 16K 上限</td>
+                  <td class="mono muted">req_9a0d2e77</td>
+                  <td>已提示用户开启新会话</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

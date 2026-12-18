@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>权限管理 · 系统管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="system-permissions" data-required-perm="permission:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>权限管理</h1>
+            <p class="desc">权限码采用「模块:操作」命名，是授权判定的最小单位；共 58 个权限码，覆盖 12 个模块。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-toast="原型演示：导入权限码清单"><span data-icon="download"></span>导入清单</button>
+            <button type="button" class="btn btn-primary" data-perm="permission:create" data-toast="原型演示：新建权限码"><span data-icon="plus"></span>新建权限</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" style="margin-bottom:14px">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">权限码总数</span><span class="stat-icon" data-icon="key"></span></div>
+            <div class="stat-value">58</div>
+            <div class="stat-foot"><span>48 个已挂载接口 · 1 个前瞻预留 · 9 个预留模块</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">模块数量</span><span class="stat-icon" data-icon="layers"></span></div>
+            <div class="stat-value">12</div>
+            <div class="stat-foot"><span>9 个已实现模块 · 3 个预留模块</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">可选通配码</span><span class="stat-icon" data-icon="sparkles"></span></div>
+            <div class="stat-value">9</div>
+            <div class="stat-foot"><span>如 agent:* 一次授予模块全部权限</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">判定规则</span><span class="stat-icon" data-icon="shield-check"></span></div>
+            <div class="stat-value" style="font-size:19px">超管 → 精确 → 通配</div>
+            <div class="stat-foot"><span>前端与后端使用同一匹配语义</span></div>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div><div class="panel-title"><span data-icon="key"></span>权限码总览</div><div class="panel-sub">按模块分组 · 虚线标签为预留模块权限码，接口落地后再挂载校验</div></div>
+            <div class="chart-legend">
+              <span class="lg-item"><i class="lg-swatch" style="background:#1B6FE3"></i>已实现</span>
+              <span class="lg-item"><i class="lg-swatch" style="background:#A9C6E8"></i>预留</span>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="perm-module-grid" data-render="permissionModules"></div>
+          </div>
+        </section>
+
+        <section class="panel mt-14">
+          <div class="panel-head">
+            <div><div class="panel-title"><span data-icon="sparkles"></span>通配码（可选授权手段）</div><div class="panel-sub">不计入 58 个权限码；判定时 module:* 命中该模块任意操作</div></div>
+          </div>
+          <div class="panel-body">
+            <div class="perm-module-chips" data-render="wildcards" style="margin-bottom:12px"></div>
+            <div class="callout"><span data-icon="info"></span><span>后端原样返回角色关联的权限码（不展开通配码）；前端 <code class="mono">hasPermission(required)</code> 与后端 <code class="mono">require_permission</code> 采用同一规则：超管放行 → 精确匹配 → <code class="mono">{module}:*</code> 匹配。<code class="mono">conversation</code>、<code class="mono">analytics</code>、<code class="mono">system</code> 暂不提供通配码。</span></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

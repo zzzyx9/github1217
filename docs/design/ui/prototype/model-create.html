@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新建模型 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="model-create" data-required-perm="model:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="models.html"><span data-icon="arrow-left"></span>返回模型列表</a>
+        <div class="page-head">
+          <div>
+            <h1>新建模型</h1>
+            <p class="desc">登记模型 ID、能力与计费信息，供 Agent 与知识库调用。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="models.html">取消</a>
+            <button type="button" class="btn btn-primary" data-perm="model:create" data-toast="模型已保存（原型演示）" data-tone="success"><span data-icon="save"></span>保存模型</button>
+          </div>
+        </div>
+
+        <div class="grid grid-main-side">
+          <div class="stack">
+            <section class="panel">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="cpu"></span>基本信息</div><div class="panel-sub">模型标识与所属供应商</div></div></div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="m-name">显示名称 <span class="req">*</span></label>
+                    <input class="input" id="m-name" type="text" value="GPT-4o" placeholder="例如：GPT-4o">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="m-id">模型 ID <span class="req">*</span></label>
+                    <input class="input" id="m-id" type="text" value="gpt-4o" placeholder="例如：gpt-4o">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="m-provider">供应商</label>
+                    <select class="select" id="m-provider">
+                      <option selected>OpenAI</option>
+                      <option>Anthropic</option>
+                      <option>阿里云百炼</option>
+                      <option>Azure OpenAI</option>
+                      <option>本地部署（vLLM）</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="m-status">状态</label>
+                    <select class="select" id="m-status">
+                      <option selected>可用（available）</option>
+                      <option>已下线（unavailable）</option>
+                    </select>
+                  </div>
+                  <div class="field span-2">
+                    <label class="label" for="m-desc">描述</label>
+                    <textarea class="textarea" id="m-desc" rows="2">OpenAI 旗舰多模态模型，支持函数调用、视觉理解与流式输出。</textarea>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="layers"></span>能力与上下文</div><div class="panel-sub">用于 Agent 能力匹配与路由</div></div></div>
+              <div class="panel-body">
+                <div class="label" style="margin-bottom:8px">支持能力</div>
+                <div class="row-wrap" style="margin-bottom:14px">
+                  <label class="check-row" style="padding:7px 11px;border:1px solid #a9c9ee;border-radius:8px;background:var(--primary-faint)"><input type="checkbox" checked> function_call</label>
+                  <label class="check-row" style="padding:7px 11px;border:1px solid #a9c9ee;border-radius:8px;background:var(--primary-faint)"><input type="checkbox" checked> vision</label>
+                  <label class="check-row" style="padding:7px 11px;border:1px solid #a9c9ee;border-radius:8px;background:var(--primary-faint)"><input type="checkbox" checked> streaming</label>
+                  <label class="check-row" style="padding:7px 11px;border:1px solid var(--line);border-radius:8px"><input type="checkbox"> embedding</label>
+                  <label class="check-row" style="padding:7px 11px;border:1px solid var(--line);border-radius:8px"><input type="checkbox"> json_mode</label>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="m-context">上下文长度（Tokens）</label>
+                    <div class="input-affix"><input class="input" id="m-context" type="number" value="128000"><span class="affix">128K</span></div>
+                    <span class="hint">单次请求可携带的最大上下文窗口。</span>
+                  </div>
+                  <div class="field">
+                    <label class="label">默认模型</label>
+                    <div class="row-between" style="height:36px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface-alt)">
+                      <span style="font-size:12.5px;color:var(--muted)">设为平台推荐的默认对话模型</span>
+                      <button type="button" class="switch" data-switch data-switch-name="默认模型" aria-label="设为默认模型"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="chart"></span>计费信息</div><div class="panel-sub">每 1K Tokens 的单价，用于费用估算</div></div></div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="m-input">输入价格</label>
+                    <div class="input-affix"><input class="input" id="m-input" type="text" value="2.50"><span class="affix">/ 1K</span></div>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="m-output">输出价格</label>
+                    <div class="input-affix"><input class="input" id="m-output" type="text" value="10.00"><span class="affix">/ 1K</span></div>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="m-currency">币种</label>
+                    <select class="select" id="m-currency">
+                      <option selected>USD（$）</option>
+                      <option>CNY（¥）</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="m-price-note">计费备注</label>
+                    <input class="input" id="m-price-note" type="text" placeholder="例如：按量计费，无最低消费">
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="panel panel-accent">
+              <div class="panel-head"><div class="panel-title"><span data-icon="eye"></span>配置预览</div></div>
+              <div class="panel-body">
+                <div class="entity">
+                  <span class="tile tile-lg"><span data-icon="cpu"></span></span>
+                  <div><div class="cell-main" style="font-size:14px">GPT-4o</div><div class="cell-sub mono">gpt-4o · OpenAI</div></div>
+                </div>
+                <div class="divider"></div>
+                <dl class="kv" style="grid-template-columns:80px 1fr;font-size:12.5px">
+                  <dt>能力</dt><dd>function_call · vision · streaming</dd>
+                  <dt>上下文</dt><dd class="num">128K</dd>
+                  <dt>输入价格</dt><dd class="num">$2.50 / 1K</dd>
+                  <dt>输出价格</dt><dd class="num">$10.00 / 1K</dd>
+                  <dt>状态</dt><dd><span class="badge badge-success"><i class="dot"></i>可用</span></dd>
+                </dl>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="terminal"></span>调用示例</div></div>
+              <div class="panel-body">
+                <div class="code-block dark"><span class="code-key">POST</span> /v1/chat/completions
+{
+  <span class="code-key">"model"</span>: <span class="code-str">"gpt-4o"</span>,
+  <span class="code-key">"messages"</span>: [
+    { <span class="code-key">"role"</span>: <span class="code-str">"user"</span>, <span class="code-key">"content"</span>: <span class="code-str">"你好"</span> }
+  ],
+  <span class="code-key">"stream"</span>: true
+}</div>
+                <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>请先在「模型供应商」中配置对应供应商的 API Key 与端点。</span></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

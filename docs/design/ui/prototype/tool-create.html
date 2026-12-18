@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册工具 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="tool-create" data-required-perm="tool:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="tools.html"><span data-icon="arrow-left"></span>返回工具管理</a>
+        <div class="page-head">
+          <div>
+            <h1>注册工具</h1>
+            <p class="desc">定义工具的调用方式与参数 Schema，Agent 将依据函数定义自动决定何时调用。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="tools.html">取消</a>
+            <button type="button" class="btn btn-primary" data-perm="tool:create" data-toast="工具已保存并启用（原型演示）" data-tone="success"><span data-icon="save"></span>保存工具</button>
+          </div>
+        </div>
+
+        <div class="grid grid-main-side">
+          <div class="stack">
+            <section class="panel">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="wrench"></span>基本信息</div><div class="panel-sub">名称、类型与用途说明</div></div></div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="t-name">工具名称 <span class="req">*</span></label>
+                    <input class="input" id="t-name" type="text" value="天气查询" placeholder="例如：天气查询">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="t-code">工具标识 <span class="req">*</span></label>
+                    <input class="input" id="t-code" type="text" value="weather_query" placeholder="英文与下划线">
+                  </div>
+                  <div class="field span-2">
+                    <label class="label" for="t-desc">描述</label>
+                    <textarea class="textarea" id="t-desc" rows="2">按城市与日期查询实时天气、温度区间与空气质量指数，用于出行与客服场景。</textarea>
+                    <span class="hint">描述会作为 function.description 提供给模型，建议明确输入与返回内容。</span>
+                  </div>
+                </div>
+                <div class="label" style="margin:14px 0 8px">工具类型</div>
+                <div class="option-grid">
+                  <label class="option-card">
+                    <input type="radio" name="tool-type" checked>
+                    <span class="opt-title"><span data-icon="globe"></span>HTTP API</span>
+                    <span class="opt-desc">通过 HTTP 请求调用外部服务，支持自定义方法、URL、请求头与超时。</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="tool-type">
+                    <span class="opt-title"><span data-icon="code"></span>自定义函数</span>
+                    <span class="opt-desc">在平台沙箱内执行 Python 函数，适合数据转换与内部逻辑。</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="tool-type">
+                    <span class="opt-title"><span data-icon="layers"></span>内置工具</span>
+                    <span class="opt-desc">使用平台预置能力（如网页抓取、文件读取），无需额外配置。</span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="plug"></span>请求配置</div><div class="panel-sub">HTTP API 的端点、方法与请求头</div></div></div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="t-method">请求方法</label>
+                    <select class="select" id="t-method">
+                      <option selected>GET</option>
+                      <option>POST</option>
+                      <option>PUT</option>
+                      <option>DELETE</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="t-timeout">超时时间（秒）</label>
+                    <input class="input" id="t-timeout" type="number" value="10" min="1" max="60">
+                  </div>
+                  <div class="field span-2">
+                    <label class="label" for="t-url">请求地址 <span class="req">*</span></label>
+                    <input class="input mono" id="t-url" type="text" value="https://api.weather.example.com/v1/current" style="font-size:12px">
+                    <span class="hint">支持在 URL 中使用 {{参数名}} 占位符，例如 ?city={{city}}。</span>
+                  </div>
+                  <div class="field span-2">
+                    <label class="label" for="t-headers">请求头（每行一个 Key: Value）</label>
+                    <textarea class="textarea code" id="t-headers" rows="3">Authorization: Bearer {{secrets.weather_key}}
+Content-Type: application/json</textarea>
+                  </div>
+                </div>
+                <div class="callout" style="margin-top:12px"><span data-icon="lock"></span><span>密钥请在「系统配置 · 环境变量」中维护，此处使用 {{secrets.xxx}} 引用，避免明文写入配置。</span></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="code"></span>函数定义（function_definition）</div><div class="panel-sub">用于模型理解参数并生成调用入参</div></div>
+                <button type="button" class="btn btn-ghost btn-sm" data-toast="已根据描述与测试入参重新生成 Schema（原型演示）"><span data-icon="sparkles"></span>自动生成</button>
+              </div>
+              <div class="panel-body">
+                <div class="code-block">{
+  "name": "weather_query",
+  "description": "按城市与日期查询天气与空气质量",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "city": { "type": "string", "description": "城市名称，例如：上海" },
+      "date": { "type": "string", "format": "date", "description": "日期，YYYY-MM-DD" }
+    },
+    "required": ["city"]
+  }
+}</div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="panel panel-accent">
+              <div class="panel-head"><div class="panel-title"><span data-icon="play"></span>调试测试</div></div>
+              <div class="panel-body">
+                <div class="field">
+                  <label class="label" for="t-params">调用参数（JSON）</label>
+                  <textarea class="textarea code" id="t-params" rows="4">{
+  "city": "上海",
+  "date": "2026-12-18"
+}</textarea>
+                </div>
+                <button type="button" class="btn btn-soft btn-block" style="margin-top:10px" data-toast="测试调用成功，耗时 320 ms（原型演示）" data-tone="success"><span data-icon="play"></span>执行测试</button>
+                <div class="divider"></div>
+                <div class="label" style="margin-bottom:6px">返回结果</div>
+                <div class="code-block dark"><span class="code-dim">// HTTP 200 · 320 ms</span>
+{
+  <span class="code-key">"city"</span>: <span class="code-str">"上海"</span>,
+  <span class="code-key">"condition"</span>: <span class="code-str">"晴"</span>,
+  <span class="code-key">"temperature"</span>: <span class="code-str">"8°C ~ 15°C"</span>,
+  <span class="code-key">"aqi"</span>: 42
+}</div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="shield"></span>安全设置</div></div>
+              <div class="panel-body stack-sm">
+                <div class="row-between">
+                  <div><div class="cell-main" style="font-size:13px">要求 Agent 确认后调用</div><div class="cell-sub">涉及写操作时建议开启</div></div>
+                  <button type="button" class="switch" data-switch data-switch-name="调用确认" aria-label="要求调用确认"></button>
+                </div>
+                <div class="row-between">
+                  <div><div class="cell-main" style="font-size:13px">记录调用日志</div><div class="cell-sub">写入审计日志与统计</div></div>
+                  <button type="button" class="switch is-on" data-switch data-switch-name="调用日志" aria-label="记录调用日志"></button>
+                </div>
+                <div class="row-between">
+                  <div><div class="cell-main" style="font-size:13px">失败自动重试</div><div class="cell-sub">最多重试 2 次，指数退避</div></div>
+                  <button type="button" class="switch is-on" data-switch data-switch-name="失败重试" aria-label="失败自动重试"></button>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

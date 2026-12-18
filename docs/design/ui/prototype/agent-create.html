@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新建 Agent · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="agent-create" data-required-perm="agent:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="agents.html"><span data-icon="arrow-left"></span>返回 Agent 列表</a>
+        <div class="page-head">
+          <div>
+            <h1>新建 Agent</h1>
+            <p class="desc">配置模型、提示词、知识与工具，完成后可保存草稿或直接发布上线。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="agents.html">取消</a>
+            <button type="button" class="btn btn-soft" data-toast="草稿已保存（原型演示）" data-tone="success"><span data-icon="save"></span>保存草稿</button>
+          </div>
+        </div>
+
+        <div class="grid grid-main-side">
+          <div class="stack">
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="bot"></span>基本信息</div><div class="panel-sub">定义 Agent 的名称、用途与交互类型</div></div>
+              </div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="ag-name">Agent 名称 <span class="req">*</span></label>
+                    <input class="input" id="ag-name" type="text" value="智能客服 Agent" placeholder="例如：智能客服 Agent">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="ag-type">类型</label>
+                    <select class="select" id="ag-type">
+                      <option selected>对话型（conversation）</option>
+                      <option>工具型（tool）</option>
+                      <option>分析型（analysis）</option>
+                      <option>创作型（creative）</option>
+                      <option>工作流（workflow）</option>
+                    </select>
+                  </div>
+                  <div class="field span-2">
+                    <label class="label" for="ag-desc">描述</label>
+                    <textarea class="textarea" id="ag-desc" rows="2">面向售前售后咨询的 7×24 智能应答助手，融合知识库检索与工单工具。</textarea>
+                    <span class="hint">用于在 Agent 列表中展示，建议 60 字以内。</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="cpu"></span>模型与参数</div><div class="panel-sub">选择底层模型并控制生成行为</div></div>
+              </div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="ag-model">对话模型 <span class="req">*</span></label>
+                    <select class="select" id="ag-model">
+                      <option selected>GPT-4o（OpenAI · 128K）</option>
+                      <option>GPT-4 Turbo（OpenAI · 128K）</option>
+                      <option>Claude 3.5 Sonnet（Anthropic · 200K）</option>
+                      <option>Qwen-72B-Chat（阿里云 · 32K）</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <div class="row-between">
+                      <label class="label" for="ag-temp">Temperature</label>
+                      <span class="num" id="temp-val">0.7</span>
+                    </div>
+                    <input class="range" id="ag-temp" type="range" min="0" max="1" step="0.1" value="0.7" data-range-output="#temp-val">
+                    <span class="hint">值越低回答越稳定，越高越有创造性。</span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="ag-tokens">最大输出 Tokens</label>
+                    <input class="input" id="ag-tokens" type="number" value="2048" min="256" max="8192" step="256">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="ag-top-p">Top P</label>
+                    <input class="input" id="ag-top-p" type="number" value="1.0" min="0" max="1" step="0.1">
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="file-text"></span>系统提示词</div><div class="panel-sub">支持 {{变量名}} 占位符与知识库上下文注入</div></div>
+                <a class="link" href="prompts.html" style="font-size:12px">从 Prompt 模板选择</a>
+              </div>
+              <div class="panel-body">
+                <textarea class="textarea code" rows="6" aria-label="系统提示词">你是一名专业、耐心的客服顾问，代表辰光科技有限公司为用户提供服务。
+请优先依据知识库检索结果回答用户问题；若无法确认答案，请明确说明并引导用户转人工客服。
+涉及价格、退款、时效等敏感信息时，请先核对最新政策再回答。</textarea>
+                <div class="row-between" style="margin-top:8px">
+                  <span class="hint">提示：在模板中使用 {{knowledge}} 注入检索结果，使用 {{company}} 注入品牌名。</span>
+                  <span class="hint num">168 字符</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="database"></span>知识库与工具</div><div class="panel-sub">为 Agent 绑定可检索的知识库与可调用的工具</div></div>
+              </div>
+              <div class="panel-body">
+                <div class="grid grid-2">
+                  <div>
+                    <div class="label" style="margin-bottom:8px">知识库</div>
+                    <div class="stack-sm">
+                      <label class="check-row"><input type="checkbox" checked> 客服问答库 <span class="faint">· 1,567 分段</span></label>
+                      <label class="check-row"><input type="checkbox" checked> 产品文档知识库 <span class="faint">· 3,420 分段</span></label>
+                      <label class="check-row"><input type="checkbox"> 技术支持知识库 <span class="faint">· 索引中</span></label>
+                    </div>
+                    <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>检索策略默认继承知识库配置（混合检索 · top_k=5 · 阈值 0.7）。</span></div>
+                  </div>
+                  <div>
+                    <div class="label" style="margin-bottom:8px">工具</div>
+                    <div class="stack-sm">
+                      <label class="check-row"><input type="checkbox" checked> 工单创建 <span class="tag">HTTP API</span></label>
+                      <label class="check-row"><input type="checkbox" checked> 订单查询 <span class="tag">HTTP API</span></label>
+                      <label class="check-row"><input type="checkbox"> 天气查询 <span class="tag">HTTP API</span></label>
+                      <label class="check-row"><input type="checkbox"> 邮件发送 <span class="tag">HTTP API</span></label>
+                    </div>
+                    <div class="hint" style="margin-top:12px"><a class="link" href="tools.html">前往工具管理 →</a></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="sliders"></span>高级设置</div><div class="panel-sub">欢迎语、推荐问题与运行时限制</div></div>
+              </div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field span-2">
+                    <label class="label" for="ag-welcome">欢迎语</label>
+                    <input class="input" id="ag-welcome" type="text" value="你好！我是智能客服助手，有什么可以帮您？">
+                  </div>
+                  <div class="field span-2">
+                    <label class="label" for="ag-suggested">推荐问题</label>
+                    <input class="input" id="ag-suggested" type="text" value="如何申请退款，退款多久到账，如何查询订单">
+                    <span class="hint">多个问题用逗号分隔。</span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="ag-turns">最大对话轮数</label>
+                    <input class="input" id="ag-turns" type="number" value="20" min="1" max="50">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="ag-timeout">超时时间（秒）</label>
+                    <input class="input" id="ag-timeout" type="number" value="30" min="5" max="120">
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="panel panel-accent">
+              <div class="panel-head"><div class="panel-title"><span data-icon="eye"></span>配置预览</div></div>
+              <div class="panel-body">
+                <div class="entity">
+                  <span class="tile tile-lg"><span data-icon="message"></span></span>
+                  <div>
+                    <div class="cell-main" style="font-size:14px">智能客服 Agent</div>
+                    <div class="cell-sub">对话型 · 尚未发布</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <dl class="kv" style="grid-template-columns:88px 1fr;font-size:12.5px">
+                  <dt>模型</dt><dd>GPT-4o</dd>
+                  <dt>Temperature</dt><dd>0.7</dd>
+                  <dt>最大 Tokens</dt><dd>2048</dd>
+                  <dt>知识库</dt><dd>2 个已绑定</dd>
+                  <dt>工具</dt><dd>2 个已启用</dd>
+                  <dt>当前版本</dt><dd><span class="badge badge-outline">v1.0</span></dd>
+                </dl>
+                <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>发布后将生成 <b>v1.0</b> 版本快照，可随时回滚。</span></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="sliders"></span>发布设置</div></div>
+              <div class="panel-body stack-sm">
+                <div class="row-between">
+                  <div><div class="cell-main" style="font-size:13px">发布后立即启用</div><div class="cell-sub">状态变为「运行中」</div></div>
+                  <button type="button" class="switch is-on" data-switch data-switch-name="立即启用" aria-label="发布后立即启用"></button>
+                </div>
+                <div class="row-between">
+                  <div><div class="cell-main" style="font-size:13px">记录调用审计</div><div class="cell-sub">写入审计日志与对话日志</div></div>
+                  <button type="button" class="switch is-on" data-switch data-switch-name="调用审计" aria-label="记录调用审计"></button>
+                </div>
+                <div class="row-between">
+                  <div><div class="cell-main" style="font-size:13px">敏感内容过滤</div><div class="cell-sub">启用平台默认安全策略</div></div>
+                  <button type="button" class="switch is-on" data-switch data-switch-name="敏感内容过滤" aria-label="敏感内容过滤"></button>
+                </div>
+                <div class="divider"></div>
+                <button type="button" class="btn btn-primary btn-block" data-perm="agent:create" data-confirm="发布后将生成 v1.0 版本快照并启用该 Agent，确定创建并发布吗？" data-confirm-title="创建并发布 Agent" data-confirm-text="确认发布"><span data-icon="play"></span>创建并发布</button>
+                <button type="button" class="btn btn-ghost btn-block" data-toast="草稿已保存（原型演示）" data-tone="success">保存草稿</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

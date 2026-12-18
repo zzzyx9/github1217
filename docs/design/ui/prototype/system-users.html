@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 · 系统管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="system-users" data-required-perm="user:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>用户管理</h1>
+            <p class="desc">管理平台账号、启用状态与角色分配；用户权限由其关联角色汇总得出。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-toast="用户列表已导出（原型演示）" data-tone="success"><span data-icon="download"></span>导出</button>
+            <button type="button" class="btn btn-primary" data-perm="user:create" data-modal="user"><span data-icon="plus"></span>新建用户</button>
+          </div>
+        </div>
+
+        <section class="panel" data-list-scope>
+          <div class="toolbar">
+            <div class="chip-group" role="group" aria-label="按状态筛选">
+              <button type="button" class="chip is-active" data-list-chip="all" data-list-chip-group="status">全部 <span class="count">7</span></button>
+              <button type="button" class="chip" data-list-chip="active" data-list-chip-group="status">启用 <span class="count">6</span></button>
+              <button type="button" class="chip" data-list-chip="inactive" data-list-chip-group="status">禁用 <span class="count">1</span></button>
+            </div>
+            <span class="spacer"></span>
+            <div class="search-field">
+              <span data-icon="search"></span>
+              <input class="input" type="search" placeholder="搜索用户名、姓名、邮箱或部门" data-list-search aria-label="搜索用户">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>用户</th>
+                  <th>角色</th>
+                  <th>部门</th>
+                  <th>状态</th>
+                  <th>最后登录</th>
+                  <th>创建时间</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody data-render="usersTable"></tbody>
+            </table>
+          </div>
+          <div class="empty-note" data-list-empty hidden>没有符合条件的用户。</div>
+          <div class="pagination">
+            <span>共 7 条 · 第 1 / 1 页</span>
+            <div class="pager">
+              <button type="button" disabled aria-label="上一页"><span data-icon="chevron-left" data-icon-class="icon-sm"></span></button>
+              <button type="button" class="is-active">1</button>
+              <button type="button" disabled aria-label="下一页"><span data-icon="chevron-right" data-icon-class="icon-sm"></span></button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

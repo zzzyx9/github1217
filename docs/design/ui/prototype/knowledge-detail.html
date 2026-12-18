@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品文档知识库 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="knowledge-detail" data-required-perm="knowledge:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="knowledge.html"><span data-icon="arrow-left"></span>返回知识库</a>
+        <div class="page-head">
+          <div>
+            <div class="title-row">
+              <h1>产品文档知识库</h1>
+              <span class="badge badge-success"><i class="dot"></i>就绪</span>
+              <span class="code-chip">kb-001</span>
+            </div>
+            <p class="desc">包含产品技术文档、用户手册与 API 文档，支撑售前咨询与实施交付问答。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="knowledge-test.html"><span data-icon="search"></span>检索测试</a>
+            <button type="button" class="btn btn-primary" data-perm="knowledge:upload" data-toast="已在文档管理中打开上传面板（原型演示）"><span data-icon="upload"></span>上传文档</button>
+          </div>
+        </div>
+
+        <nav class="tabs" aria-label="知识库页面导航">
+          <a class="tab is-active" href="knowledge-detail.html">概览</a>
+          <a class="tab" href="knowledge-documents.html">文档管理</a>
+          <a class="tab" href="knowledge-segments.html">分段管理</a>
+          <a class="tab" href="knowledge-test.html">检索测试</a>
+        </nav>
+
+        <div class="grid grid-main-side">
+          <div class="stack">
+            <section class="panel">
+              <div class="panel-body">
+                <div class="grid grid-4">
+                  <div><div class="cell-sub">文档数量</div><div class="stat-value">156</div><div class="cell-sub" style="margin-top:4px">4 个解析中 / 失败</div></div>
+                  <div><div class="cell-sub">分段数量</div><div class="stat-value">3,420</div><div class="cell-sub" style="margin-top:4px">平均 21.9 段 / 文档</div></div>
+                  <div><div class="cell-sub">关联 Agent</div><div class="stat-value">3</div><div class="cell-sub" style="margin-top:4px">智能客服等</div></div>
+                  <div><div class="cell-sub">存储占用</div><div class="stat-value">245.6<small>MB</small></div><div class="cell-sub" style="margin-top:4px">MinIO · knowledge-docs</div></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="file-text"></span>最近文档</div><div class="panel-sub">最近上传与处理结果</div></div>
+                <a class="link" href="knowledge-documents.html" style="font-size:12px">全部文档</a>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>文档</th><th>状态</th><th>分段数</th><th>上传时间</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><div class="entity"><span class="tile tile-amber"><span data-icon="file-text"></span></span><div><div class="cell-main">API 接口文档 v2.0.pdf</div><div class="cell-sub">PDF · 2.4 MB</div></div></div></td>
+                      <td><span class="badge badge-success"><i class="dot"></i>已完成</span></td>
+                      <td class="cell-num">128</td>
+                      <td class="muted nowrap">12-18 11:20</td>
+                    </tr>
+                    <tr>
+                      <td><div class="entity"><span class="tile"><span data-icon="file-text"></span></span><div><div class="cell-main">用户操作手册.docx</div><div class="cell-sub">DOCX · 1.8 MB</div></div></div></td>
+                      <td><span class="badge badge-success"><i class="dot"></i>已完成</span></td>
+                      <td class="cell-num">96</td>
+                      <td class="muted nowrap">12-18 10:42</td>
+                    </tr>
+                    <tr>
+                      <td><div class="entity"><span class="tile tile-slate"><span data-icon="file-text"></span></span><div><div class="cell-main">常见问题解答.txt</div><div class="cell-sub">TXT · 420 KB</div></div></div></td>
+                      <td><span class="badge badge-success"><i class="dot"></i>已完成</span></td>
+                      <td class="cell-num">54</td>
+                      <td class="muted nowrap">12-17 16:05</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="sliders"></span>分段与检索配置</div><div class="panel-sub">影响该知识库下所有文档的解析与召回</div></div>
+                <a class="link" href="knowledge-create.html?mode=edit" style="font-size:12px">编辑配置</a>
+              </div>
+              <div class="panel-body">
+                <div class="grid grid-2">
+                  <div>
+                    <div class="label" style="margin-bottom:8px">分段策略</div>
+                    <dl class="kv" style="grid-template-columns:96px 1fr;font-size:12.5px">
+                      <dt>分段方式</dt><dd>按段落分段（paragraph）</dd>
+                      <dt>分段长度</dt><dd class="num">500 字符</dd>
+                      <dt>重叠长度</dt><dd class="num">50 字符</dd>
+                    </dl>
+                  </div>
+                  <div>
+                    <div class="label" style="margin-bottom:8px">检索策略</div>
+                    <dl class="kv" style="grid-template-columns:96px 1fr;font-size:12.5px">
+                      <dt>检索方式</dt><dd>混合检索（hybrid）</dd>
+                      <dt>召回数量</dt><dd class="num">top_k = 5</dd>
+                      <dt>相似度阈值</dt><dd class="num">0.70</dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="panel panel-accent">
+              <div class="panel-head"><div class="panel-title"><span data-icon="cpu"></span>Embedding 模型</div><span class="badge badge-success"><i class="dot"></i>已就绪</span></div>
+              <div class="panel-body">
+                <dl class="kv" style="grid-template-columns:76px 1fr;font-size:12.5px">
+                  <dt>模型</dt><dd class="mono">text-embedding-3-large</dd>
+                  <dt>向量维度</dt><dd class="num">3072</dd>
+                  <dt>相似度</dt><dd>余弦相似度（cosine）</dd>
+                  <dt>索引状态</dt><dd>已同步 · 3,420 条向量</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="bot"></span>关联 Agent</div><span class="badge badge-outline">3</span></div>
+              <div class="panel-body stack-sm">
+                <div class="list-row" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px">
+                  <span class="tile"><span data-icon="message"></span></span>
+                  <div class="list-main"><div class="list-title"><a href="agent-detail.html">智能客服 Agent</a></div><div class="list-sub">v1.2 · 运行中</div></div>
+                </div>
+                <div class="list-row" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px">
+                  <span class="tile tile-cyan"><span data-icon="workflow"></span></span>
+                  <div class="list-main"><div class="list-title">售后工单 Agent</div><div class="list-sub">v1.0 · 运行中</div></div>
+                </div>
+                <div class="list-row" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px">
+                  <span class="tile tile-slate"><span data-icon="compass"></span></span>
+                  <div class="list-main"><div class="list-title">实施助手 Agent</div><div class="list-sub">v0.9 · 草稿</div></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="info"></span>知识库信息</div></div>
+              <div class="panel-body">
+                <dl class="kv" style="grid-template-columns:76px 1fr;font-size:12.5px">
+                  <dt>创建人</dt><dd>admin</dd>
+                  <dt>创建时间</dt><dd>2026-11-15 08:30</dd>
+                  <dt>最近更新</dt><dd>2026-12-18 11:20</dd>
+                  <dt>向量存储</dt><dd>pgvector · 245.6 MB</dd>
+                </dl>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

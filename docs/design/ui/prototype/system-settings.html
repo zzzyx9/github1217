@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系统配置 · 系统管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="system-settings" data-required-perm="system:settings">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>系统配置</h1>
+            <p class="desc">管理平台基础信息、默认模型、通知渠道与安全策略。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-toast="已恢复上次保存的配置（原型演示）"><span data-icon="rotate-ccw"></span>重置</button>
+            <button type="button" class="btn btn-primary" data-perm="system:settings" data-toast="系统配置已保存（原型演示）" data-tone="success"><span data-icon="save"></span>保存配置</button>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <nav class="settings-nav" aria-label="配置分组">
+            <button type="button" class="is-active" data-settings-nav="settings-basic"><span data-icon="settings"></span>基本信息</button>
+            <button type="button" data-settings-nav="settings-model"><span data-icon="cpu"></span>默认模型</button>
+            <button type="button" data-settings-nav="settings-notify"><span data-icon="mail"></span>通知配置</button>
+            <button type="button" data-settings-nav="settings-security"><span data-icon="shield"></span>安全策略</button>
+          </nav>
+
+          <div class="stack">
+            <section class="panel settings-section" id="settings-basic">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="settings"></span>基本信息</div><div class="panel-sub">展示在登录页、浏览器标题与通知邮件中</div></div></div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="set-name">系统名称</label>
+                    <input class="input" id="set-name" type="text" value="辰光 Agent 平台">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-url">平台访问地址</label>
+                    <input class="input" id="set-url" type="text" value="https://agent.chenguang.example.com">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-lang">默认语言</label>
+                    <select class="select" id="set-lang"><option selected>简体中文</option><option>English</option></select>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-tz">时区</label>
+                    <select class="select" id="set-tz"><option selected>(UTC+08:00) 北京、上海</option><option>(UTC+00:00) UTC</option></select>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel settings-section" id="settings-model">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="cpu"></span>默认模型</div><div class="panel-sub">新建 Agent 与知识库时的默认选择</div></div></div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="set-model">默认对话模型</label>
+                    <select class="select" id="set-model">
+                      <option selected>GPT-4o（OpenAI）</option>
+                      <option>Claude 3.5 Sonnet（Anthropic）</option>
+                      <option>Qwen-72B-Chat（阿里云）</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-embedding">默认 Embedding 模型</label>
+                    <select class="select" id="set-embedding">
+                      <option selected>text-embedding-3-large</option>
+                      <option>text-embedding-ada-002</option>
+                      <option>bge-large-zh-v1.5</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <div class="row-between"><label class="label" for="set-temp">默认 Temperature</label><span class="num" id="set-temp-val">0.7</span></div>
+                    <input class="range" id="set-temp" type="range" min="0" max="1" step="0.1" value="0.7" data-range-output="#set-temp-val">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-maxtokens">默认最大输出 Tokens</label>
+                    <input class="input" id="set-maxtokens" type="number" value="2048" step="256">
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel settings-section" id="settings-notify">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="mail"></span>通知配置</div><div class="panel-sub">用于发送告警通知与系统邮件</div></div></div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="set-smtp-host">SMTP 主机</label>
+                    <input class="input" id="set-smtp-host" type="text" value="smtp.chenguang.example.com">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-smtp-port">SMTP 端口</label>
+                    <input class="input" id="set-smtp-port" type="number" value="465">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-smtp-user">发件账号</label>
+                    <input class="input" id="set-smtp-user" type="text" value="noreply@chenguang.example.com">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-smtp-from">发件人名称</label>
+                    <input class="input" id="set-smtp-from" type="text" value="辰光 Agent">
+                  </div>
+                  <div class="field span-2">
+                    <div class="label" style="margin-bottom:2px">告警通知渠道</div>
+                    <div class="row-wrap">
+                      <label class="check-row"><input type="checkbox" checked> 邮件</label>
+                      <label class="check-row"><input type="checkbox" checked> 钉钉机器人</label>
+                      <label class="check-row"><input type="checkbox" checked> 站内信</label>
+                      <label class="check-row"><input type="checkbox"> Webhook</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel settings-section" id="settings-security">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="shield"></span>安全策略</div><div class="panel-sub">登录会话、密码强度与访问控制</div></div></div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="set-session">JWT 会话有效期（分钟）</label>
+                    <input class="input" id="set-session" type="number" value="30" min="5" max="1440">
+                    <span class="hint">默认 30 分钟，过期后返回 HTTP 401 并跳转登录页。</span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="set-lock">登录失败锁定次数</label>
+                    <input class="input" id="set-lock" type="number" value="5" min="3" max="10">
+                    <span class="hint">连续失败达到次数后锁定账号 15 分钟。</span>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="stack-sm">
+                  <div class="row-between">
+                    <div><div class="cell-main" style="font-size:13px">强制密码复杂度</div><div class="cell-sub">至少 8 位，包含大小写字母与数字</div></div>
+                    <button type="button" class="switch is-on" data-switch data-switch-name="强制密码复杂度" aria-label="强制密码复杂度"></button>
+                  </div>
+                  <div class="row-between">
+                    <div><div class="cell-main" style="font-size:13px">开启操作审计日志</div><div class="cell-sub">记录所有写操作与登录事件，不可关闭（生产环境）</div></div>
+                    <button type="button" class="switch is-on" data-switch data-switch-name="操作审计日志" aria-label="开启操作审计日志"></button>
+                  </div>
+                  <div class="row-between">
+                    <div><div class="cell-main" style="font-size:13px">生产环境关闭 API 文档</div><div class="cell-sub">APP_DEBUG=false 时关闭 /docs、/redoc、/openapi.json</div></div>
+                    <button type="button" class="switch is-on" data-switch data-switch-name="关闭 API 文档" aria-label="生产环境关闭 API 文档"></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="row" style="justify-content:flex-end">
+              <button type="button" class="btn btn-ghost" data-toast="已恢复上次保存的配置（原型演示）">取消</button>
+              <button type="button" class="btn btn-primary" data-perm="system:settings" data-toast="系统配置已保存（原型演示）" data-tone="success"><span data-icon="save"></span>保存配置</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

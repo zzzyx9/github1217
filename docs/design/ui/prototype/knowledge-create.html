@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新建知识库 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="knowledge-create" data-required-perm="knowledge:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="knowledge.html"><span data-icon="arrow-left"></span>返回知识库</a>
+        <div class="page-head">
+          <div>
+            <h1>新建知识库</h1>
+            <p class="desc">选择 Embedding 模型、分段策略与检索策略，创建后即可上传文档。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="knowledge.html">取消</a>
+            <button type="button" class="btn btn-primary" data-perm="knowledge:create" data-confirm="创建后将进入知识库详情页，可立即上传文档并触发解析。" data-confirm-title="创建知识库" data-confirm-text="确认创建"><span data-icon="check"></span>创建知识库</button>
+          </div>
+        </div>
+
+        <div class="grid grid-main-side">
+          <div class="stack">
+            <section class="panel">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="database"></span>基本信息</div><div class="panel-sub">名称、用途与向量化模型</div></div></div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="kb-name">知识库名称 <span class="req">*</span></label>
+                    <input class="input" id="kb-name" type="text" value="产品文档知识库" placeholder="例如：产品文档知识库">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="kb-embedding">Embedding 模型 <span class="req">*</span></label>
+                    <select class="select" id="kb-embedding">
+                      <option selected>text-embedding-3-large（OpenAI · 3072 维）</option>
+                      <option>text-embedding-ada-002（OpenAI · 1536 维）</option>
+                      <option>bge-large-zh-v1.5（本地 · 1024 维）</option>
+                    </select>
+                  </div>
+                  <div class="field span-2">
+                    <label class="label" for="kb-desc">描述</label>
+                    <textarea class="textarea" id="kb-desc" rows="2">包含产品技术文档、用户手册与 API 文档，支撑售前咨询与实施交付问答。</textarea>
+                    <span class="hint">描述会展示在知识库卡片中，建议说明知识范围与适用场景。</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="layers"></span>分段策略</div><div class="panel-sub">决定文档如何切分为可检索的知识片段</div></div></div>
+              <div class="panel-body">
+                <div class="option-grid">
+                  <label class="option-card">
+                    <input type="radio" name="chunk" checked>
+                    <span class="opt-title"><span data-icon="file-text"></span>按段落分段</span>
+                    <span class="opt-desc">按文档自然段落与标题层级切分，保留语义完整，适合手册与 FAQ。</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="chunk">
+                    <span class="opt-title"><span data-icon="hash"></span>固定长度分段</span>
+                    <span class="opt-desc">按固定字符数切分并保留重叠，适合结构松散的长文本。</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="chunk">
+                    <span class="opt-title"><span data-icon="terminal"></span>按句子分段</span>
+                    <span class="opt-desc">按标点断句后合并至目标长度，适合问答与对话类语料。</span>
+                  </label>
+                </div>
+                <div class="form-grid" style="margin-top:16px">
+                  <div class="field">
+                    <label class="label" for="kb-chunk-size">分段长度（字符）</label>
+                    <input class="input" id="kb-chunk-size" type="number" value="500" min="100" max="2000" step="50">
+                    <span class="hint">建议 300–800 字符，过大影响检索精度，过小丢失上下文。</span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="kb-overlap">重叠长度（字符）</label>
+                    <input class="input" id="kb-overlap" type="number" value="50" min="0" max="500" step="10">
+                    <span class="hint">相邻分段保留的重叠内容，避免关键信息被截断。</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="target"></span>检索策略</div><div class="panel-sub">决定查询时如何召回与排序分段</div></div></div>
+              <div class="panel-body">
+                <div class="grid grid-2">
+                  <label class="option-card">
+                    <input type="radio" name="retrieval" checked>
+                    <span class="opt-title"><span data-icon="layers"></span>混合检索（推荐）</span>
+                    <span class="opt-desc">向量相似度与关键词 BM25 融合排序，兼顾语义与精确术语命中。</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="retrieval">
+                    <span class="opt-title"><span data-icon="target"></span>向量检索</span>
+                    <span class="opt-desc">仅按向量相似度召回，适合语义表达多样、术语较少的语料。</span>
+                  </label>
+                </div>
+                <div class="form-grid" style="margin-top:16px">
+                  <div class="field">
+                    <div class="row-between"><label class="label" for="kb-topk">召回数量 top_k</label><span class="num" id="topk-val">5</span></div>
+                    <input class="range" id="kb-topk" type="range" min="1" max="20" step="1" value="5" data-range-output="#topk-val">
+                    <span class="hint">每次检索返回的分段数量，建议 3–8。</span>
+                  </div>
+                  <div class="field">
+                    <div class="row-between"><label class="label" for="kb-threshold">相似度阈值</label><span class="num" id="threshold-val">0.70</span></div>
+                    <input class="range" id="kb-threshold" type="range" min="0" max="1" step="0.05" value="0.7" data-range-output="#threshold-val">
+                    <span class="hint">低于阈值的分段不会返回给模型，避免无关内容干扰。</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="panel panel-accent">
+              <div class="panel-head"><div class="panel-title"><span data-icon="eye"></span>配置预览</div></div>
+              <div class="panel-body">
+                <div class="entity">
+                  <span class="tile tile-lg"><span data-icon="book"></span></span>
+                  <div><div class="cell-main" style="font-size:14px">产品文档知识库</div><div class="cell-sub">空 · 等待上传文档</div></div>
+                </div>
+                <div class="divider"></div>
+                <dl class="kv" style="grid-template-columns:82px 1fr;font-size:12.5px">
+                  <dt>Embedding</dt><dd>text-embedding-3-large</dd>
+                  <dt>分段方式</dt><dd>按段落分段</dd>
+                  <dt>分段长度</dt><dd class="num">500 字符 / 重叠 50</dd>
+                  <dt>检索策略</dt><dd>混合检索</dd>
+                  <dt>top_k</dt><dd class="num">5</dd>
+                  <dt>相似度阈值</dt><dd class="num">0.70</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="workflow"></span>处理后流程</div></div>
+              <div class="panel-body">
+                <div class="timeline">
+                  <div class="timeline-item"><div class="cell-main" style="font-size:13px">上传文档</div><div class="cell-sub">MIME 白名单校验并存入 MinIO</div></div>
+                  <div class="timeline-item"><div class="cell-main" style="font-size:13px">文本解析</div><div class="cell-sub">后台任务提取文本与元数据</div></div>
+                  <div class="timeline-item"><div class="cell-main" style="font-size:13px">自动分段</div><div class="cell-sub">按分段策略切分并保留重叠</div></div>
+                  <div class="timeline-item"><div class="cell-main" style="font-size:13px">向量入库</div><div class="cell-sub">Embedding 后写入向量索引</div></div>
+                </div>
+                <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>解析失败的文档可在文档列表中点击「重试」，无需重新上传。</span></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

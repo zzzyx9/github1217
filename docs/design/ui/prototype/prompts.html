@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt 管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="prompts" data-required-perm="prompt:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Prompt 管理</h1>
+            <p class="desc">集中管理提示词模板、变量与版本，支持发布与一键回滚。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-toast="原型演示：从模板市场导入 Prompt"><span data-icon="download"></span>导入模板</button>
+            <a class="btn btn-primary" href="prompt-create.html?mode=new" data-perm="prompt:create"><span data-icon="plus"></span>新建 Prompt</a>
+          </div>
+        </div>
+
+        <section class="panel" data-list-scope>
+          <div class="toolbar">
+            <div class="chip-group" role="group" aria-label="按分类筛选">
+              <button type="button" class="chip is-active" data-list-chip="all" data-list-chip-group="category">全部 <span class="count">8</span></button>
+              <button type="button" class="chip" data-list-chip="客服" data-list-chip-group="category">客服 <span class="count">1</span></button>
+              <button type="button" class="chip" data-list-chip="开发" data-list-chip-group="category">开发 <span class="count">2</span></button>
+              <button type="button" class="chip" data-list-chip="营销" data-list-chip-group="category">营销 <span class="count">1</span></button>
+              <button type="button" class="chip" data-list-chip="分析" data-list-chip-group="category">分析 <span class="count">1</span></button>
+              <button type="button" class="chip" data-list-chip="工具" data-list-chip-group="category">工具 <span class="count">3</span></button>
+            </div>
+            <span class="spacer"></span>
+            <div class="search-field">
+              <span data-icon="search"></span>
+              <input class="input" type="search" placeholder="搜索模板名称或描述" data-list-search aria-label="搜索 Prompt">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Prompt</th>
+                  <th>分类</th>
+                  <th>标签</th>
+                  <th>变量</th>
+                  <th>版本</th>
+                  <th>状态</th>
+                  <th>更新时间</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody data-render="promptsTable"></tbody>
+            </table>
+          </div>
+          <div class="empty-note" data-list-empty hidden>没有符合条件的 Prompt。</div>
+          <div class="pagination">
+            <span>共 8 条 · 第 1 / 1 页</span>
+            <div class="pager">
+              <button type="button" disabled aria-label="上一页"><span data-icon="chevron-left" data-icon-class="icon-sm"></span></button>
+              <button type="button" class="is-active">1</button>
+              <button type="button" disabled aria-label="下一页"><span data-icon="chevron-right" data-icon-class="icon-sm"></span></button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

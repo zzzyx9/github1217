@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>告警规则 · 系统管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="system-alerts" data-required-perm="system:alerts">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>告警规则</h1>
+            <p class="desc">监控 Agent 错误率、响应延迟、Token 配额与费用，超过阈值时通过邮件、钉钉或站内信通知。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" data-perm="system:alerts" data-modal="rule"><span data-icon="plus"></span>新建规则</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" style="margin-bottom:14px">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">启用规则</span><span class="stat-icon" data-icon="bell"></span></div>
+            <div class="stat-value">4<small>/ 5</small></div>
+            <div class="stat-foot"><span>1 条规则已停用</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">今日触发</span><span class="stat-icon" data-icon="activity"></span></div>
+            <div class="stat-value">2</div>
+            <div class="stat-foot"><span class="delta down">14:32</span><span>最近一次</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">严重级别告警</span><span class="stat-icon" data-icon="alert-triangle"></span></div>
+            <div class="stat-value">2</div>
+            <div class="stat-foot"><span>Agent 错误率 / 知识库索引失败</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">通知渠道</span><span class="stat-icon" data-icon="mail"></span></div>
+            <div class="stat-value" style="font-size:19px">邮件 · 钉钉 · 站内信</div>
+            <div class="stat-foot"><span>可在系统配置中维护 SMTP 与 Webhook</span></div>
+          </div>
+        </div>
+
+        <section class="panel" data-list-scope>
+          <div class="panel-head">
+            <div><div class="panel-title"><span data-icon="bell"></span>规则列表</div><div class="panel-sub">规则按「指标 操作符 阈值 持续时长」判定，触发后进入冷却期避免重复通知</div></div>
+            <div class="search-field">
+              <span data-icon="search"></span>
+              <input class="input input-sm" type="search" placeholder="搜索规则名称或指标" data-list-search aria-label="搜索告警规则" style="width:210px">
+            </div>
+          </div>
+          <div data-render="alertRulesList"></div>
+          <div class="empty-note" data-list-empty hidden>没有符合条件的告警规则。</div>
+          <div class="panel-foot">
+            <span>告警事件会同步记录到审计日志，可通过「最近告警」面板查看动态。</span>
+            <span>通知冷却期 15 分钟</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

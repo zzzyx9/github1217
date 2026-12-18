@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模型测试 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="model-test" data-required-perm="model:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="models.html"><span data-icon="arrow-left"></span>返回模型列表</a>
+        <div class="page-head">
+          <div>
+            <div class="title-row">
+              <h1>模型测试</h1>
+              <span class="badge badge-outline">GPT-4o</span>
+              <span class="badge badge-success"><i class="dot"></i>可用</span>
+            </div>
+            <p class="desc">在接入 Agent 前验证模型连通性、生成质量与响应耗时。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-toast="已清空测试内容（原型演示）"><span data-icon="refresh"></span>重置</button>
+          </div>
+        </div>
+
+        <div class="grid grid-main-side">
+          <div class="stack">
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="terminal"></span>请求配置</div><div class="panel-sub">输入提示词并调整生成参数</div></div>
+                <span class="badge badge-outline">POST /v1/chat/completions</span>
+              </div>
+              <div class="panel-body">
+                <div class="field">
+                  <label class="label" for="model-prompt">用户消息</label>
+                  <textarea class="textarea" id="model-prompt" rows="5">请用三句话介绍辰光 Agent 平台的 RBAC 权限设计，并说明 401 与 403 的区别。</textarea>
+                </div>
+                <div class="form-grid" style="margin-top:14px">
+                  <div class="field">
+                    <div class="row-between"><label class="label" for="model-temp">Temperature</label><span class="num" id="model-temp-val">0.7</span></div>
+                    <input class="range" id="model-temp" type="range" min="0" max="1" step="0.1" value="0.7" data-range-output="#model-temp-val">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="model-maxtokens">最大输出 Tokens</label>
+                    <input class="input" id="model-maxtokens" type="number" value="1024" step="128">
+                  </div>
+                </div>
+                <div class="row-between" style="margin-top:14px">
+                  <span class="hint">测试请求将通过供应商端点直连模型，不会写入对话日志。</span>
+                  <button type="button" class="btn btn-primary" id="model-run"><span data-icon="play"></span>开始生成</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="message"></span>响应输出</div><div class="panel-sub">模型返回内容与调用指标</div></div>
+                <span class="badge badge-success"><i class="dot"></i>200 OK</span>
+              </div>
+              <div class="panel-body" id="model-output">
+                <div class="msg-bubble" style="background:#f7fbff;border-color:#dbe8f6;color:var(--ink-2)">辰光 Agent 采用「用户 → 角色 → 权限码」三层 RBAC 模型：用户通过角色获得权限码，接口以 <code>require_permission("模块:操作")</code> 声明所需权限，超管直接放行，支持「模块:*」通配码。认证失败返回 HTTP 401 并清除本地 token 跳转登录页；已登录但权限不足返回 HTTP 403，前端提示「无权限」但保留登录态与当前页面。</div>
+                <div class="msg-meta"><span>首字延迟 420 ms</span><span>·</span><span>总耗时 1.32 s</span><span>·</span><span>输入 286 tokens</span><span>·</span><span>输出 112 tokens</span></div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="activity"></span>调用指标</div></div>
+              <div class="panel-body">
+                <dl class="kv" style="grid-template-columns:88px 1fr;font-size:12.5px">
+                  <dt>首字延迟</dt><dd class="num">420 ms</dd>
+                  <dt>总耗时</dt><dd class="num">1.32 s</dd>
+                  <dt>输入 Tokens</dt><dd class="num">286</dd>
+                  <dt>输出 Tokens</dt><dd class="num">112</dd>
+                  <dt>预估费用</dt><dd class="num">¥0.011</dd>
+                  <dt>结束原因</dt><dd>stop</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="clock"></span>最近测试记录</div></div>
+              <div class="panel-body" style="padding-top:6px">
+                <div class="debug-step">
+                  <i class="debug-dot teal"></i>
+                  <div class="debug-main"><div class="debug-title">RBAC 权限设计介绍</div><div class="debug-desc">1.32 s · 112 tokens · 成功</div></div>
+                  <span class="debug-time">14:36</span>
+                </div>
+                <div class="debug-step">
+                  <i class="debug-dot teal"></i>
+                  <div class="debug-main"><div class="debug-title">总结今日天气与出行建议</div><div class="debug-desc">0.94 s · 86 tokens · 成功</div></div>
+                  <span class="debug-time">14:31</span>
+                </div>
+                <div class="debug-step">
+                  <i class="debug-dot amber"></i>
+                  <div class="debug-main"><div class="debug-title">长上下文测试（> 100K）</div><div class="debug-desc">30.0 s · 超时 · 失败</div></div>
+                  <span class="debug-time">14:22</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="info"></span>计费说明</div></div>
+              <div class="panel-body">
+                <div class="callout"><span data-icon="info"></span><span>GPT-4o 输入 $2.50 / 1K tokens，输出 $10.00 / 1K tokens；费用仅为估算，以供应商账单为准。</span></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

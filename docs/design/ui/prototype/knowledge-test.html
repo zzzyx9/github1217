@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>检索测试 · 产品文档知识库 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="knowledge-test" data-required-perm="knowledge:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="knowledge-detail.html"><span data-icon="arrow-left"></span>返回知识库概览</a>
+        <div class="page-head">
+          <div>
+            <div class="title-row">
+              <h1>检索测试</h1>
+              <span class="badge badge-success"><i class="dot"></i>产品文档知识库</span>
+              <span class="code-chip">混合检索 · top_k 5</span>
+            </div>
+            <p class="desc">输入真实用户问题，验证知识库召回效果与相似度分数。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-toast="已保存为测试用例（原型演示）" data-tone="success"><span data-icon="save"></span>保存测试用例</button>
+          </div>
+        </div>
+
+        <nav class="tabs" aria-label="知识库页面导航">
+          <a class="tab" href="knowledge-detail.html">概览</a>
+          <a class="tab" href="knowledge-documents.html">文档管理</a>
+          <a class="tab" href="knowledge-segments.html">分段管理</a>
+          <a class="tab is-active" href="knowledge-test.html">检索测试</a>
+        </nav>
+
+        <section class="panel" style="margin-bottom:14px">
+          <div class="panel-body">
+            <div class="row-between" style="margin-bottom:10px">
+              <div><div class="panel-title"><span data-icon="search"></span>查询文本</div><div class="panel-sub">模拟 Agent 调用知识库时的用户问题</div></div>
+              <div class="row-wrap">
+                <button type="button" class="chip" data-toast="已填入示例问题">示例：如何排查接口 401？</button>
+              </div>
+            </div>
+            <div class="retrieval-search">
+              <input class="input" id="retrieval-query" type="search" value="权限码如何校验？" placeholder="输入要检索的问题，例如：权限码如何校验？" aria-label="检索问题">
+              <button type="button" class="btn btn-primary" id="retrieval-btn"><span data-icon="search"></span>开始检索</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid grid-main-side">
+          <div class="stack">
+            <div class="row-between">
+              <div class="row"><span class="panel-title" style="font-size:14px">命中结果</span><span class="badge badge-info">3 个分段</span></div>
+              <span class="muted" style="font-size:12px">按相似度降序 · 检索耗时 86 ms</span>
+            </div>
+            <div class="stack" data-render="retrievalResults"></div>
+          </div>
+
+          <aside class="stack">
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="sliders"></span>检索参数</div></div>
+              <div class="panel-body">
+                <dl class="kv" style="grid-template-columns:86px 1fr;font-size:12.5px">
+                  <dt>检索策略</dt><dd>混合检索（hybrid）</dd>
+                  <dt>召回数量</dt><dd class="num">top_k = 5</dd>
+                  <dt>相似度阈值</dt><dd class="num">0.70</dd>
+                  <dt>Rerank</dt><dd>未启用</dd>
+                  <dt>Embedding</dt><dd class="mono">text-embedding-3-large</dd>
+                </dl>
+                <a class="btn btn-ghost btn-block btn-sm" href="knowledge-create.html?mode=edit" style="margin-top:12px"><span data-icon="edit"></span>调整检索策略</a>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="clock"></span>历史查询</div></div>
+              <div class="panel-body" style="padding-top:6px">
+                <div class="debug-step">
+                  <i class="debug-dot teal"></i>
+                  <div class="debug-main"><div class="debug-title">权限码如何校验？</div><div class="debug-desc">命中 3 段 · 最高 0.92 · 14:42</div></div>
+                </div>
+                <div class="debug-step">
+                  <i class="debug-dot"></i>
+                  <div class="debug-main"><div class="debug-title">列表接口的分页参数是什么？</div><div class="debug-desc">命中 2 段 · 最高 0.88 · 14:38</div></div>
+                </div>
+                <div class="debug-step">
+                  <i class="debug-dot amber"></i>
+                  <div class="debug-main"><div class="debug-title">如何配置本地模型？</div><div class="debug-desc">命中 0 段 · 低于阈值 · 14:31</div></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="info"></span>测试说明</div></div>
+              <div class="panel-body">
+                <div class="callout"><span data-icon="info"></span><span>检索测试不会写入对话日志；若命中率偏低，可尝试调整分段长度或相似度阈值。</span></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

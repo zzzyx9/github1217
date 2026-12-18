@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用量统计 · 数据统计 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="analytics-usage" data-required-perm="analytics:view">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>数据统计</h1>
+            <p class="desc">从调用量、费用与效果三个维度洞察平台运行情况。</p>
+          </div>
+          <div class="page-actions">
+            <div class="segmented" aria-label="时间范围">
+              <button type="button" class="is-active">近 14 天</button>
+              <button type="button" data-toast="原型演示：近 30 天数据">近 30 天</button>
+              <button type="button" data-toast="原型演示：本季度数据">本季度</button>
+            </div>
+            <button type="button" class="btn btn-ghost" data-perm="analytics:export" data-toast="统计报表已导出（原型演示）" data-tone="success"><span data-icon="download"></span>导出报表</button>
+          </div>
+        </div>
+
+        <nav class="subnav" aria-label="数据统计视图" style="margin-bottom:14px">
+          <a class="is-active" href="analytics-usage.html">用量统计</a>
+          <a href="analytics-costs.html">费用分析</a>
+          <a href="analytics-evaluation.html">效果评估</a>
+        </nav>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">总调用量</span><span class="stat-icon" data-icon="activity"></span></div>
+            <div class="stat-value">125,678</div>
+            <div class="stat-foot"><span class="delta up"><span data-icon="trend-up" data-icon-class="icon-sm"></span>12.5%</span><span>较上周期</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Token 消耗</span><span class="stat-icon" data-icon="zap"></span></div>
+            <div class="stat-value">45.68<small>M</small></div>
+            <div class="stat-foot"><span class="delta up"><span data-icon="trend-up" data-icon-class="icon-sm"></span>9.8%</span><span>较上周期</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">总费用</span><span class="stat-icon" data-icon="chart"></span></div>
+            <div class="stat-value">¥1,234</div>
+            <div class="stat-foot"><span class="delta up"><span data-icon="trend-up" data-icon-class="icon-sm"></span>5.2%</span><span>较上周期</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">平均响应时长</span><span class="stat-icon" data-icon="clock"></span></div>
+            <div class="stat-value">1.2<small>s</small></div>
+            <div class="stat-foot"><span class="delta up"><span data-icon="trend-down" data-icon-class="icon-sm"></span>8.2%</span><span>成功率 98.5%</span></div>
+          </div>
+        </div>
+
+        <div class="grid mt-14" style="grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr)">
+          <section class="panel">
+            <div class="panel-head">
+              <div><div class="panel-title">每日调用量</div><div class="panel-sub">近 14 天 · 全部 Agent 汇总</div></div>
+              <span class="badge badge-info">峰值 12-17 · 13,456 次</span>
+            </div>
+            <div class="panel-body" style="padding:12px 16px">
+              <div class="chart-box" data-chart="usageTrend"></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <div><div class="panel-title">模型调用占比</div><div class="panel-sub">按 Token 消耗统计</div></div>
+            </div>
+            <div class="panel-body" style="padding:16px 18px">
+              <div class="chart-box" data-chart="usageDonut"></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel mt-14">
+          <div class="panel-head">
+            <div><div class="panel-title"><span data-icon="bot"></span>按 Agent 统计</div><div class="panel-sub">调用量 Top 5 · 按调用次数降序</div></div>
+            <a class="link" href="agents.html" style="font-size:12px">全部 Agent</a>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Agent</th><th>调用量</th><th>占比</th><th>Token 消耗</th><th>费用</th><th>成功率</th></tr></thead>
+              <tbody data-render="usageAgentTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

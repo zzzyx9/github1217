@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>版本管理 · 智能客服 Agent · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="agent-versions" data-required-perm="agent:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="agent-detail.html"><span data-icon="arrow-left"></span>返回 Agent 详情</a>
+        <div class="page-head">
+          <div>
+            <div class="title-row">
+              <h1>版本管理</h1>
+              <span class="badge badge-success"><i class="dot"></i>智能客服 Agent</span>
+            </div>
+            <p class="desc">每次发布都会生成不可变的配置快照，可对比差异并随时回滚。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-toast="原型演示：选择两个版本进行配置对比"><span data-icon="git-branch"></span>版本对比</button>
+            <button type="button" class="btn btn-primary" data-perm="agent:publish" data-confirm="发布后将基于当前配置生成新版本 v1.3 并设为当前版本。" data-confirm-title="发布新版本" data-confirm-text="确认发布"><span data-icon="upload"></span>发布新版本</button>
+          </div>
+        </div>
+
+        <nav class="tabs" aria-label="Agent 页面导航">
+          <a class="tab" href="agent-detail.html">概览</a>
+          <a class="tab is-active" href="agent-versions.html">版本管理</a>
+          <a class="tab" href="agent-monitor.html">运行监控</a>
+          <a class="tab" href="agent-test.html">在线测试</a>
+        </nav>
+
+        <div class="grid grid-main-side">
+          <section class="panel">
+            <div class="panel-head">
+              <div><div class="panel-title"><span data-icon="git-branch"></span>版本历史</div><div class="panel-sub">共 3 个版本 · 点击查看配置快照</div></div>
+              <span class="badge badge-outline">语义化版本 v1.0 → v1.2</span>
+            </div>
+            <div class="panel-body">
+              <div class="version-list" data-render="agentVersions"></div>
+            </div>
+          </section>
+
+          <aside class="panel panel-accent" style="position:sticky;top:72px">
+            <div class="panel-body" id="version-diff"></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

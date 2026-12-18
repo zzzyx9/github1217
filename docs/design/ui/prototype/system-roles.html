@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>角色管理 · 系统管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="system-roles" data-required-perm="role:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>角色管理</h1>
+            <p class="desc">角色是权限的集合容器：为用户分配角色即可批量授予对应权限码。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-perm="role:create" data-toast="原型演示：新建自定义角色"><span data-icon="plus"></span>新建角色</button>
+            <button type="button" class="btn btn-primary" data-perm="role:assign_permissions" data-toast="权限配置已保存，下次请求立即生效（原型演示）" data-tone="success"><span data-icon="save"></span>保存权限配置</button>
+          </div>
+        </div>
+
+        <div class="grid grid-side-main">
+          <section class="panel">
+            <div class="panel-head">
+              <div><div class="panel-title"><span data-icon="shield"></span>角色列表</div><div class="panel-sub">共 4 个角色</div></div>
+            </div>
+            <div class="panel-body">
+              <div class="role-list" data-render="roleList"></div>
+              <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>超级管理员（is_superuser）绕过一切权限校验；<code class="mono">admin</code> 角色已逐项授予 58 个权限码。</span></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div class="row" data-render="roleHead" style="gap:10px"></div>
+              <span class="row"><span class="muted" style="font-size:12px">已选权限</span><span class="badge badge-info num" id="rolePermCount">58 / 58</span></span>
+            </div>
+            <div class="panel-body">
+              <div class="grid grid-2" data-render="rolePermMatrix"></div>
+              <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>预置角色：<code class="mono">admin</code>（全部权限）、<code class="mono">operator</code>（12 项只读权限）；<code class="mono">developer</code> 与 <code class="mono">auditor</code> 为自定义角色示例。</span></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

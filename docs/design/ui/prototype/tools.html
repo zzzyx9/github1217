@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工具管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="tools" data-required-perm="tool:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>工具管理</h1>
+            <p class="desc">注册并管理 Agent 可调用的内置工具、HTTP API 与自定义函数。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-toast="原型演示：从 OpenAPI 文档导入工具"><span data-icon="download"></span>导入 OpenAPI</button>
+            <a class="btn btn-primary" href="tool-create.html" data-perm="tool:create"><span data-icon="plus"></span>注册工具</a>
+          </div>
+        </div>
+
+        <section class="panel" data-list-scope>
+          <div class="toolbar">
+            <div class="chip-group" role="group" aria-label="按类型筛选">
+              <button type="button" class="chip is-active" data-list-chip="all" data-list-chip-group="type">全部 <span class="count">7</span></button>
+              <button type="button" class="chip" data-list-chip="http_api" data-list-chip-group="type">HTTP API <span class="count">4</span></button>
+              <button type="button" class="chip" data-list-chip="custom_function" data-list-chip-group="type">自定义函数 <span class="count">3</span></button>
+            </div>
+            <span class="spacer"></span>
+            <div class="search-field">
+              <span data-icon="search"></span>
+              <input class="input" type="search" placeholder="搜索工具名称或描述" data-list-search aria-label="搜索工具">
+            </div>
+            <select class="select" data-list-select="status" aria-label="按状态筛选">
+              <option value="all">全部状态</option>
+              <option value="enabled">已启用</option>
+              <option value="disabled">已禁用</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>工具</th>
+                  <th>类型</th>
+                  <th>启用</th>
+                  <th>7 日调用</th>
+                  <th>成功率</th>
+                  <th>平均延迟</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody data-render="toolsTable"></tbody>
+            </table>
+          </div>
+          <div class="empty-note" data-list-empty hidden>没有符合条件的工具。</div>
+          <div class="pagination">
+            <span>共 7 条 · 第 1 / 1 页</span>
+            <div class="pager">
+              <button type="button" disabled aria-label="上一页"><span data-icon="chevron-left" data-icon-class="icon-sm"></span></button>
+              <button type="button" class="is-active">1</button>
+              <button type="button" disabled aria-label="下一页"><span data-icon="chevron-right" data-icon-class="icon-sm"></span></button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新建 Prompt · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="prompt-create" data-required-perm="prompt:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="prompts.html"><span data-icon="arrow-left"></span>返回 Prompt 列表</a>
+        <div class="page-head">
+          <div>
+            <div class="title-row">
+              <h1>新建 Prompt</h1>
+              <span class="badge badge-success" data-edit-only hidden><i class="dot"></i>已发布</span>
+              <span class="code-chip" data-edit-only hidden>v2.3</span>
+            </div>
+            <p class="desc">使用 {{变量名}} 定义动态片段，右侧预览会使用示例值实时渲染。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="prompt-versions.html"><span data-icon="git-branch"></span>版本历史</a>
+            <button type="button" class="btn btn-soft" data-toast="草稿已保存（原型演示）" data-tone="success"><span data-icon="save"></span>保存草稿</button>
+            <button type="button" class="btn btn-primary" data-perm="prompt:publish" data-confirm="发布后将生成新版本 v2.4 并设为当前版本，关联 Agent 下次调用即生效。" data-confirm-title="发布新版本" data-confirm-text="确认发布"><span data-icon="upload"></span>发布新版本</button>
+          </div>
+        </div>
+
+        <div class="grid grid-main-side">
+          <div class="stack">
+            <section class="panel">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="file-text"></span>基本信息</div><div class="panel-sub">用于分类检索与团队协作</div></div></div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="p-name">名称 <span class="req">*</span></label>
+                    <input class="input" id="p-name" type="text" value="客服对话模板">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="p-category">分类</label>
+                    <select class="select" id="p-category">
+                      <option selected>客服</option>
+                      <option>开发</option>
+                      <option>营销</option>
+                      <option>分析</option>
+                      <option>工具</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="p-tags">标签</label>
+                    <input class="input" id="p-tags" type="text" value="客服, 多轮, 知识库">
+                    <span class="hint">多个标签用逗号分隔。</span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="p-desc">描述</label>
+                    <input class="input" id="p-desc" type="text" value="面向售前售后咨询的多轮对话系统提示词">
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="code"></span>模板内容</div><div class="panel-sub">支持 Markdown 结构与 {{变量}} 占位符</div></div>
+                <span class="hint num" id="prompt-count">0 字符</span>
+              </div>
+              <div class="panel-body">
+                <div class="editor-shell">
+                  <div class="editor-bar">
+                    <button type="button" class="ed-btn" data-toast="原型演示：在光标处插入 {{变量}}"><span data-icon="plus"></span>插入变量</button>
+                    <button type="button" class="ed-btn" data-toast="已格式化模板（原型演示）"><span data-icon="sparkles"></span>格式化</button>
+                    <button type="button" class="ed-btn" data-toast="已复制模板内容（原型演示）"><span data-icon="copy"></span>复制</button>
+                    <span style="flex:1"></span>
+                    <span class="hint">UTF-8 · Markdown</span>
+                  </div>
+                  <div class="editor-area">
+                    <div class="editor-gutter" id="editor-gutter" aria-hidden="true"></div>
+                    <textarea id="prompt-content" spellcheck="false" aria-label="Prompt 模板内容"></textarea>
+                  </div>
+                </div>
+                <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>变量语法为双花括号，例如 <code class="mono">{{company}}</code>；未在下方定义的变量会以原样透传。</span></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="sliders"></span>变量定义</div><div class="panel-sub">已识别 4 个变量，可配置类型、默认值与必填项</div></div>
+                <button type="button" class="btn btn-ghost btn-sm" data-toast="已添加变量行（原型演示）"><span data-icon="plus"></span>添加变量</button>
+              </div>
+              <div class="panel-body" style="padding-top:8px">
+                <div class="var-row">
+                  <span class="var-name" style="width:120px;text-align:center">{{company}}</span>
+                  <select class="select" style="width:96px" aria-label="company 类型"><option selected>字符串</option><option>枚举</option><option>长文本</option></select>
+                  <input class="input" type="text" value="辰光科技" placeholder="默认值" style="flex:1" aria-label="company 默认值">
+                  <label class="check-row" style="white-space:nowrap"><input type="checkbox" checked> 必填</label>
+                  <button type="button" class="btn-icon" data-confirm="确定删除变量 {{company}} 吗？模板中的占位符将原样透传。" data-confirm-title="删除变量" data-confirm-text="确认删除" aria-label="删除变量"><span data-icon="trash"></span></button>
+                </div>
+                <div class="var-row">
+                  <span class="var-name" style="width:120px;text-align:center">{{knowledge}}</span>
+                  <select class="select" style="width:96px" aria-label="knowledge 类型"><option selected>长文本</option><option>字符串</option></select>
+                  <input class="input" type="text" value="【检索上下文自动注入】" placeholder="默认值" style="flex:1" aria-label="knowledge 默认值">
+                  <label class="check-row" style="white-space:nowrap"><input type="checkbox" checked> 必填</label>
+                  <button type="button" class="btn-icon" data-confirm="确定删除变量 {{knowledge}} 吗？模板中的占位符将原样透传。" data-confirm-title="删除变量" data-confirm-text="确认删除" aria-label="删除变量"><span data-icon="trash"></span></button>
+                </div>
+                <div class="var-row">
+                  <span class="var-name" style="width:120px;text-align:center">{{user_type}}</span>
+                  <select class="select" style="width:96px" aria-label="user_type 类型"><option>字符串</option><option selected>枚举</option><option>长文本</option></select>
+                  <input class="input" type="text" value="新客户" placeholder="默认值" style="flex:1" aria-label="user_type 默认值">
+                  <label class="check-row" style="white-space:nowrap"><input type="checkbox"> 必填</label>
+                  <button type="button" class="btn-icon" data-confirm="确定删除变量 {{user_type}} 吗？模板中的占位符将原样透传。" data-confirm-title="删除变量" data-confirm-text="确认删除" aria-label="删除变量"><span data-icon="trash"></span></button>
+                </div>
+                <div class="var-row">
+                  <span class="var-name" style="width:120px;text-align:center">{{policy_version}}</span>
+                  <select class="select" style="width:96px" aria-label="policy_version 类型"><option selected>字符串</option><option>枚举</option><option>长文本</option></select>
+                  <input class="input" type="text" value="2026-12" placeholder="默认值" style="flex:1" aria-label="policy_version 默认值">
+                  <label class="check-row" style="white-space:nowrap"><input type="checkbox" checked> 必填</label>
+                  <button type="button" class="btn-icon" data-confirm="确定删除变量 {{policy_version}} 吗？模板中的占位符将原样透传。" data-confirm-title="删除变量" data-confirm-text="确认删除" aria-label="删除变量"><span data-icon="trash"></span></button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="panel panel-accent">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="eye"></span>渲染预览</div><div class="panel-sub">示例变量值已自动填充</div></div>
+              </div>
+              <div class="panel-body">
+                <div class="preview-bubble" data-render="promptPreview" style="max-height:460px;overflow:auto"></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="info"></span>使用情况</div></div>
+              <div class="panel-body">
+                <dl class="kv" style="grid-template-columns:84px 1fr;font-size:12.5px">
+                  <dt>当前版本</dt><dd><span class="badge badge-outline">v2.3</span> <span class="faint">· 2026-12-18</span></dd>
+                  <dt>发布人</dt><dd>admin</dd>
+                  <dt>关联 Agent</dt><dd>2 个（智能客服 Agent、售后工单 Agent）</dd>
+                  <dt>近 7 日调用</dt><dd class="num">12,847 次</dd>
+                </dl>
+                <div class="callout" style="margin-top:12px"><span data-icon="info"></span><span>发布新版本不会影响正在进行的对话，新调用将使用最新版本。</span></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

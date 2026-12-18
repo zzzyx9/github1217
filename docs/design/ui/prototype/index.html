@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工作台 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="index">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>工作台</h1>
+            <p class="desc">下午好，admin。以下是平台今日运行概况。</p>
+          </div>
+          <div class="page-actions">
+            <div class="segmented" aria-label="时间范围">
+              <button type="button" class="is-active">近 7 天</button>
+              <button type="button" data-toast="原型演示：已切换为近 30 天视图">近 30 天</button>
+            </div>
+            <a class="btn btn-ghost" href="conversations.html"><span data-icon="message"></span>查看对话</a>
+            <a class="btn btn-primary" href="agent-create.html" data-perm="agent:create"><span data-icon="plus"></span>新建 Agent</a>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">今日调用量</span><span class="stat-icon" data-icon="activity"></span></div>
+            <div class="stat-value">12,847</div>
+            <div class="stat-foot"><span class="delta up"><span data-icon="trend-up" data-icon-class="icon-sm"></span>12.5%</span><span>较昨日</span></div>
+            <span class="stat-spark" data-spark="calls" data-color="#1B6FE3"></span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Token 消耗</span><span class="stat-icon" data-icon="zap"></span></div>
+            <div class="stat-value">2.3<small>M</small></div>
+            <div class="stat-foot"><span class="delta up"><span data-icon="trend-up" data-icon-class="icon-sm"></span>8.3%</span><span>较昨日</span></div>
+            <span class="stat-spark" data-spark="tokens" data-color="#0A9CD6"></span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">今日费用估算</span><span class="stat-icon" data-icon="chart"></span></div>
+            <div class="stat-value"><small style="margin:0 2px 0 0">¥</small>1,234</div>
+            <div class="stat-foot"><span class="delta up"><span data-icon="trend-up" data-icon-class="icon-sm"></span>5.2%</span><span>较昨日</span></div>
+            <span class="stat-spark" data-spark="cost" data-color="#0C9880"></span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">活跃 Agent</span><span class="stat-icon" data-icon="bot"></span></div>
+            <div class="stat-value">6<small>/ 8</small></div>
+            <div class="stat-foot"><span class="delta down"><span data-icon="trend-down" data-icon-class="icon-sm"></span>1</span><span>较昨日</span></div>
+            <span class="stat-spark" data-spark="agents" data-color="#4EA5FF"></span>
+          </div>
+        </div>
+
+        <div class="dash-top mt-14">
+          <section class="panel dash-chart-panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">调用趋势</div>
+                <div class="panel-sub">近 7 天调用量对比 · 本周 vs 上周</div>
+              </div>
+              <div class="chart-tabs" role="group" aria-label="趋势维度">
+                <button type="button" class="is-active">调用量</button>
+                <button type="button" data-toast="原型演示：切换为 Token 消耗趋势">Token</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-box" data-chart="dashboardTrend"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">资源配额</div>
+                <div class="panel-sub">当前用量 / 月度上限</div>
+              </div>
+              <a class="link" href="system-settings.html" style="font-size:12px">配额设置</a>
+            </div>
+            <div class="quota-list" data-render="quotas"></div>
+            <div class="panel-foot">
+              <span><span data-icon="info" data-icon-class="icon-sm" style="display:inline-flex;vertical-align:-2px"></span> 配额使用达到 80% 时触发预警通知</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="dash-bottom mt-14">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">Agent 调用排行</div>
+                <div class="panel-sub">近 7 天调用量 Top 5</div>
+              </div>
+              <a class="link" href="agents.html" style="font-size:12px">全部 Agent</a>
+            </div>
+            <div data-render="topAgents"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">最近告警</div>
+                <div class="panel-sub">近 24 小时系统事件</div>
+              </div>
+              <a class="link" href="system-alerts.html" style="font-size:12px">告警规则</a>
+            </div>
+            <div data-render="alerts"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

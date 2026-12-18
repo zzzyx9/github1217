@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="auth-body" data-layout="auth" data-page="login">
+  <div class="auth-shell">
+    <section class="auth-hero">
+      <svg class="auth-hero-art" viewBox="0 0 760 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="hero-beam" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7cc8ff" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#7cc8ff" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="hero-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#5fb4ff" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#5fb4ff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="590" cy="190" r="210" fill="url(#hero-glow)"/>
+        <circle cx="590" cy="190" r="160" fill="none" stroke="#7ec0ff" stroke-opacity=".22" stroke-width="1"/>
+        <circle cx="590" cy="190" r="260" fill="none" stroke="#7ec0ff" stroke-opacity=".14" stroke-width="1"/>
+        <circle cx="590" cy="190" r="360" fill="none" stroke="#7ec0ff" stroke-opacity=".08" stroke-width="1"/>
+        <circle cx="590" cy="190" r="470" fill="none" stroke="#7ec0ff" stroke-opacity=".05" stroke-width="1"/>
+        <path d="M-40 780 L560 110" stroke="url(#hero-beam)" stroke-width="2"/>
+        <path d="M-20 850 L620 80" stroke="#7ec0ff" stroke-opacity=".13" stroke-width="1"/>
+        <circle cx="590" cy="190" r="4" fill="#bfe2ff"/>
+        <circle cx="438" cy="72" r="2.5" fill="#8fc8ff" opacity=".8"/>
+        <circle cx="700" cy="398" r="2.5" fill="#8fc8ff" opacity=".6"/>
+        <circle cx="120" cy="640" r="2" fill="#8fc8ff" opacity=".5"/>
+      </svg>
+
+      <div class="auth-brand">
+        <span class="brand-mark"><span data-icon="logo"></span></span>
+        <div>
+          <div class="brand-name">辰光 Agent</div>
+          <div class="brand-sub">智能体管控平台</div>
+        </div>
+      </div>
+
+      <div class="auth-hero-copy">
+        <h1>让每一个智能体，<br>都在<em>可控的轨道</em>上运行</h1>
+        <p>辰光 Agent 是企业级 AI Agent 管理平台，统一接入模型与工具，编排 Prompt 与知识库，并以细粒度 RBAC 权限保障每一次调用安全可控。</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span data-icon="layers"></span>
+            <div class="ft-title">统一编排</div>
+            <div class="ft-desc">Agent、Prompt、工具与版本快照一体化管理</div>
+          </div>
+          <div class="auth-feature">
+            <span data-icon="database"></span>
+            <div class="ft-title">知识增强</div>
+            <div class="ft-desc">文档解析、分段与混合检索，构建企业 RAG 知识底座</div>
+          </div>
+          <div class="auth-feature">
+            <span data-icon="shield-check"></span>
+            <div class="ft-title">权限可控</div>
+            <div class="ft-desc">用户 → 角色 → 权限码，接口级访问控制全程可审计</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-foot">
+        <span>© 2026 辰光科技 · 辰光 Agent v3.0</span>
+        <span class="auth-status"><i></i> 系统运行正常 · 99.98% 可用</span>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-form-wrap">
+        <h2 class="form-title">登录平台</h2>
+        <p class="form-sub">使用平台账号进入 Agent 管控工作台</p>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="auth-error" id="login-error" role="alert"></div>
+
+          <div class="field">
+            <label class="label" for="login-username">用户名</label>
+            <div class="auth-input">
+              <span data-icon="user"></span>
+              <input class="input" id="login-username" name="username" type="text" placeholder="请输入用户名" autocomplete="username">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="login-password">密码</label>
+            <div class="auth-input">
+              <span data-icon="lock"></span>
+              <input class="input" id="login-password" name="password" type="password" placeholder="请输入登录密码" autocomplete="current-password">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="login-captcha">验证码</label>
+            <div class="auth-captcha-row">
+              <div class="auth-input">
+                <span data-icon="shield"></span>
+                <input class="input" id="login-captcha" name="captcha" type="text" placeholder="请输入右侧字符" maxlength="4" autocomplete="off">
+              </div>
+              <div class="captcha-box" id="captcha-box" title="点击刷新验证码"></div>
+            </div>
+          </div>
+
+          <div class="auth-row">
+            <label class="check-row" style="font-size:12.5px"><input type="checkbox" checked> 记住登录状态</label>
+            <a href="#" title="原型演示：请联系管理员重置密码">忘记密码？</a>
+          </div>
+
+          <button class="btn btn-primary btn-block auth-submit" id="login-submit" type="submit">
+            登录
+          </button>
+        </form>
+
+        <div class="auth-demo">
+          <span data-icon="info"></span>
+          <span>演示账号 <code>admin</code> / <code>123456</code>，验证码以图中字符为准（点击图片可刷新）。登录后可在右上角切换「原型角色」体验 RBAC 权限显隐。</span>
+        </div>
+
+        <div class="auth-foot">登录即表示同意《平台使用协议》与《隐私政策》</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

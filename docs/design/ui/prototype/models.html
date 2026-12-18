@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模型管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="models" data-required-perm="model:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>模型管理</h1>
+            <p class="desc">接入并管理大语言模型与向量模型，配置能力、上下文与计费信息。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="model-test.html"><span data-icon="play"></span>模型测试</a>
+            <a class="btn btn-primary" href="model-create.html" data-perm="model:create"><span data-icon="plus"></span>添加模型</a>
+          </div>
+        </div>
+
+        <nav class="subnav" aria-label="模型管理视图" style="margin-bottom:14px">
+          <a class="is-active" href="models.html"><span data-icon="cpu" data-icon-class="icon-sm" style="display:inline-flex"></span>模型列表</a>
+          <a href="providers.html"><span data-icon="plug" data-icon-class="icon-sm" style="display:inline-flex"></span>模型供应商</a>
+        </nav>
+
+        <section class="panel" data-list-scope>
+          <div class="toolbar">
+            <div class="search-field">
+              <span data-icon="search"></span>
+              <input class="input" type="search" placeholder="搜索模型名称、模型 ID 或供应商" data-list-search aria-label="搜索模型">
+            </div>
+            <span class="spacer"></span>
+            <span class="muted" style="font-size:12px">共 6 个模型 · 5 个可用 · 1 个默认</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>模型</th>
+                  <th>供应商</th>
+                  <th>能力</th>
+                  <th>上下文</th>
+                  <th>输入 / 输出价格</th>
+                  <th>状态</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody data-render="modelsTable"></tbody>
+            </table>
+          </div>
+          <div class="empty-note" data-list-empty hidden>没有符合条件的模型。</div>
+          <div class="pagination">
+            <span>共 6 条 · 第 1 / 1 页</span>
+            <div class="pager">
+              <button type="button" disabled aria-label="上一页"><span data-icon="chevron-left" data-icon-class="icon-sm"></span></button>
+              <button type="button" class="is-active">1</button>
+              <button type="button" disabled aria-label="下一页"><span data-icon="chevron-right" data-icon-class="icon-sm"></span></button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

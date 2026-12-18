@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API 密钥 · 系统管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="system-api-keys" data-required-perm="system:api_keys">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>API 密钥</h1>
+            <p class="desc">为外部集成签发访问凭证，支持权限范围、调用限流与有效期管理。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" data-perm="system:api_keys" data-modal="apikey"><span data-icon="plus"></span>生成 API 密钥</button>
+          </div>
+        </div>
+
+        <div class="callout callout-warn" style="margin-bottom:14px">
+          <span data-icon="alert-triangle"></span>
+          <span>密钥仅在创建时完整展示一次，请妥善保存。建议按最小权限原则为每个集成单独签发密钥，并定期轮换。</span>
+        </div>
+
+        <section class="panel" data-list-scope>
+          <div class="toolbar">
+            <div class="search-field">
+              <span data-icon="search"></span>
+              <input class="input" type="search" placeholder="搜索密钥名称或权限范围" data-list-search aria-label="搜索 API 密钥">
+            </div>
+            <span class="spacer"></span>
+            <span class="muted" style="font-size:12px">共 5 个密钥 · 4 个启用 · 1 个已禁用</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>名称</th>
+                  <th>密钥</th>
+                  <th>权限范围</th>
+                  <th>状态</th>
+                  <th>调用次数</th>
+                  <th>限流</th>
+                  <th>有效期至</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody data-render="apiKeysTable"></tbody>
+            </table>
+          </div>
+          <div class="empty-note" data-list-empty hidden>没有符合条件的 API 密钥。</div>
+          <div class="panel-foot">
+            <span>密钥通过请求头 <code class="mono">Authorization: Bearer sk-cg-...</code> 传递，请勿在浏览器端代码中暴露。</span>
+            <span>最近轮换：2026-12-01</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

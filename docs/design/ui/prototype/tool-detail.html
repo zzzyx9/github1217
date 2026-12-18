@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天气查询 · 工具详情 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="tool-detail" data-required-perm="tool:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="tools.html"><span data-icon="arrow-left"></span>返回工具管理</a>
+        <div class="page-head">
+          <div>
+            <div class="title-row">
+              <h1>天气查询</h1>
+              <span class="badge badge-success"><i class="dot"></i>已启用</span>
+              <span class="badge badge-outline">HTTP API</span>
+              <span class="code-chip">weather_query</span>
+            </div>
+            <p class="desc">按城市与日期查询实时天气、温度区间与空气质量指数，用于出行与客服场景。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-toast="工具已停用（原型演示）"><span data-icon="pause"></span>停用</button>
+            <a class="btn btn-ghost" href="tool-create.html?id=t1" data-perm="tool:update"><span data-icon="edit"></span>编辑</a>
+            <button type="button" class="btn btn-primary" data-toast="已复制工具调用示例（原型演示）" data-tone="success"><span data-icon="copy"></span>复制调用示例</button>
+          </div>
+        </div>
+
+        <div class="grid grid-main-side">
+          <div class="stack">
+            <section class="panel">
+              <div class="panel-body">
+                <div class="grid grid-4">
+                  <div><div class="cell-sub">7 日调用次数</div><div class="stat-value">15,678</div><div class="cell-sub" style="margin-top:4px"><span class="delta up">8.4%</span> 较上周</div></div>
+                  <div><div class="cell-sub">成功率</div><div class="stat-value">99.2<small>%</small></div><div class="cell-sub" style="margin-top:4px">失败 124 次</div></div>
+                  <div><div class="cell-sub">平均延迟</div><div class="stat-value">320<small>ms</small></div><div class="cell-sub" style="margin-top:4px">P95 680 ms</div></div>
+                  <div><div class="cell-sub">关联 Agent</div><div class="stat-value">2</div><div class="cell-sub" style="margin-top:4px">智能客服 / 行程助手</div></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><div class="panel-title"><span data-icon="plug"></span>请求配置</div><div class="panel-sub">最近更新 2026-12-12 15:30 · 更新人 admin</div></div></div>
+              <div class="panel-body">
+                <dl class="kv">
+                  <dt>请求方法</dt><dd><span class="badge badge-info">GET</span></dd>
+                  <dt>请求地址</dt><dd class="mono">https://api.weather.example.com/v1/current?city={{city}}&amp;date={{date}}</dd>
+                  <dt>超时时间</dt><dd class="num">10 秒</dd>
+                  <dt>认证方式</dt><dd>Bearer Token（引用 {{secrets.weather_key}}）</dd>
+                  <dt>失败重试</dt><dd>开启 · 最多 2 次，指数退避</dd>
+                </dl>
+                <div class="divider"></div>
+                <div class="label" style="margin-bottom:6px">请求头</div>
+                <div class="code-block">Authorization: Bearer {{secrets.weather_key}}
+Content-Type: application/json
+X-Request-Source: chenguang-agent</div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="code"></span>函数定义</div><div class="panel-sub">模型据此生成调用参数</div></div>
+                <button type="button" class="btn btn-ghost btn-sm" data-toast="已复制 function_definition（原型演示）"><span data-icon="copy"></span>复制</button>
+              </div>
+              <div class="panel-body">
+                <div class="code-block">{
+  "name": "weather_query",
+  "description": "按城市与日期查询天气与空气质量",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "city": { "type": "string", "description": "城市名称，例如：上海" },
+      "date": { "type": "string", "format": "date", "description": "日期，YYYY-MM-DD" }
+    },
+    "required": ["city"]
+  }
+}</div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="panel panel-accent">
+              <div class="panel-head">
+                <div><div class="panel-title"><span data-icon="terminal"></span>在线测试</div><div class="panel-sub">输入 JSON 参数直接调用工具</div></div>
+                <span class="badge badge-outline" id="tool-latency">320 ms</span>
+              </div>
+              <div class="panel-body">
+                <div class="field">
+                  <label class="label" for="tool-test-params">调用参数（JSON）</label>
+                  <textarea class="textarea code" id="tool-test-params" rows="4">{
+  "city": "上海",
+  "date": "2026-12-18"
+}</textarea>
+                </div>
+                <button type="button" class="btn btn-primary btn-block" id="tool-run" style="margin-top:10px"><span data-icon="play"></span>执行测试</button>
+                <div class="divider"></div>
+                <div class="label" style="margin-bottom:6px">返回结果</div>
+                <div class="code-block dark" id="tool-output"><span class="code-dim">// HTTP 200 · 320 ms</span>
+{
+  <span class="code-key">"city"</span>: <span class="code-str">"上海"</span>,
+  <span class="code-key">"date"</span>: <span class="code-str">"2026-12-18"</span>,
+  <span class="code-key">"condition"</span>: <span class="code-str">"晴"</span>,
+  <span class="code-key">"temperature"</span>: <span class="code-str">"8°C ~ 15°C"</span>,
+  <span class="code-key">"aqi"</span>: 42
+}</div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="bot"></span>关联 Agent</div><span class="badge badge-outline">2</span></div>
+              <div class="panel-body stack-sm">
+                <div class="list-row" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px">
+                  <span class="tile"><span data-icon="message"></span></span>
+                  <div class="list-main"><div class="list-title"><a href="agent-detail.html">智能客服 Agent</a></div><div class="list-sub">v1.2 · 运行中</div></div>
+                </div>
+                <div class="list-row" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px">
+                  <span class="tile tile-cyan"><span data-icon="compass"></span></span>
+                  <div class="list-main"><div class="list-title">行程助手 Agent</div><div class="list-sub">v1.0 · 运行中</div></div>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

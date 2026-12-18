@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>无权限 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="forbidden">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content" style="display:flex;flex-direction:column">
+        <div class="forbidden-wrap">
+          <div class="forbidden-card">
+            <svg class="forbidden-art" viewBox="0 0 132 132" aria-hidden="true">
+              <defs>
+                <linearGradient id="fb-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#eaf4ff"/>
+                  <stop offset="1" stop-color="#dcecff"/>
+                </linearGradient>
+                <linearGradient id="fb-shield" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#5db4ff"/>
+                  <stop offset="1" stop-color="#1b6fe3"/>
+                </linearGradient>
+              </defs>
+              <circle cx="66" cy="66" r="54" fill="url(#fb-bg)"/>
+              <circle cx="66" cy="66" r="54" fill="none" stroke="#cfe3fa" stroke-width="1.5"/>
+              <circle cx="66" cy="66" r="42" fill="none" stroke="#bcd8f8" stroke-width="1" stroke-dasharray="4 5"/>
+              <path d="M66 26 94 36v24c0 19-12 31-28 38-16-7-28-19-28-38V36z" fill="url(#fb-shield)" opacity=".95"/>
+              <path d="M66 34 87 41v19c0 14-8.6 23.6-21 29.6C53.6 83.6 45 74 45 60V41z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
+              <rect x="55" y="60" width="22" height="17" rx="3.5" fill="#fff"/>
+              <path d="M59.5 60v-5a6.5 6.5 0 0 1 13 0v5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="66" cy="68" r="2.4" fill="#1b6fe3"/>
+              <path d="M66 70v4" stroke="#1b6fe3" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <div class="forbidden-code">403 · FORBIDDEN</div>
+            <h1 class="forbidden-title">无权限访问此页面</h1>
+            <p class="forbidden-desc">您当前的角色没有访问该页面所需的权限。请返回工作台，或联系平台管理员为您的角色分配对应权限码。</p>
+            <div class="forbidden-actions">
+              <a class="btn btn-primary" href="index.html"><span data-icon="arrow-left"></span>返回工作台</a>
+              <button type="button" class="btn btn-ghost" data-role-switch="admin"><span data-icon="shield"></span>切换为管理员演示</button>
+            </div>
+            <div class="forbidden-hint">403 表示已登录但权限不足：不会清除登录态、不会跳转登录页。若需登录，请前往登录页或清除 token 后访问。</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线测试 · 智能客服 Agent · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="agent-test" data-required-perm="agent:list">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="app-body">
+      <header id="topbar" class="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="agent-detail.html"><span data-icon="arrow-left"></span>返回 Agent 详情</a>
+        <div class="page-head">
+          <div>
+            <div class="title-row">
+              <h1>在线测试</h1>
+              <span class="badge badge-success"><i class="dot"></i>智能客服 Agent</span>
+              <span class="code-chip">v1.2</span>
+            </div>
+            <p class="desc">在发布前安全地调试对话效果、检索命中与工具调用链路。</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-ghost" data-toast="对话记录已清空（原型演示）"><span data-icon="refresh"></span>清空对话</button>
+            <a class="btn btn-primary" href="agent-detail.html"><span data-icon="check"></span>完成测试</a>
+          </div>
+        </div>
+
+        <div class="agent-context">
+          <span class="entity">
+            <span class="tile"><span data-icon="message"></span></span>
+            <span><span class="cell-main" style="font-size:13px">智能客服 Agent</span><span class="cell-sub" style="margin-left:8px">对话型</span></span>
+          </span>
+          <span class="ctx-sep"></span>
+          <span class="row muted" style="font-size:12.5px"><span data-icon="cpu" data-icon-class="icon-sm"></span>GPT-4o</span>
+          <span class="row muted" style="font-size:12.5px"><span data-icon="database" data-icon-class="icon-sm"></span>2 个知识库</span>
+          <span class="row muted" style="font-size:12.5px"><span data-icon="wrench" data-icon-class="icon-sm"></span>2 个工具</span>
+          <span class="spacer" style="flex:1"></span>
+          <span class="badge badge-info"><i class="dot"></i>测试环境 · 不影响线上统计</span>
+        </div>
+
+        <div class="grid grid-main-side">
+          <section class="panel chat-panel">
+            <div class="panel-head">
+              <div><div class="panel-title"><span data-icon="message"></span>测试对话</div><div class="panel-sub">支持多轮上下文，Enter 发送、Shift + Enter 换行</div></div>
+              <span class="badge badge-outline">会话数 1</span>
+            </div>
+            <div class="chat-log" id="chat-log">
+              <div class="msg user">
+                <span class="msg-avatar">管</span>
+                <div><div class="msg-bubble">我的订单显示已签收，但一直没有收到退款，可以帮我查一下吗？</div></div>
+              </div>
+              <div class="msg">
+                <span class="msg-avatar"><span data-icon="bot"></span></span>
+                <div>
+                  <div class="msg-bubble">已为您查询到售后工单 <b>#TK-20261218-042</b>，当前状态为「已签收，等待退款审核」。根据退换货政策，签收后 7 天内可申请无理由退换，预计退款将在审核通过后 1–3 个工作日内原路退回。</div>
+                  <div class="msg-cite"><b>引用来源</b>：知识库《客服问答库》· 分段 #12（相似度 0.92） · 调用工具：工单查询</div>
+                  <div class="msg-meta"><span>GPT-4o</span><span>·</span><span>1.2s</span><span>·</span><span>316 tokens</span></div>
+                </div>
+              </div>
+              <div class="msg user">
+                <span class="msg-avatar">管</span>
+                <div><div class="msg-bubble">退换货期限是多久？</div></div>
+              </div>
+              <div class="msg">
+                <span class="msg-avatar"><span data-icon="bot"></span></span>
+                <div>
+                  <div class="msg-bubble">根据当前退换货政策（2026-12 版）：普通商品自签收之日起 <b>7 天内</b> 可申请无理由退换；定制类商品不支持无理由退换，但出现质量问题可在 15 天内申请售后。</div>
+                  <div class="msg-cite"><b>引用来源</b>：知识库《客服问答库》· 分段 #08（相似度 0.89）</div>
+                  <div class="msg-meta"><span>GPT-4o</span><span>·</span><span>0.9s</span><span>·</span><span>248 tokens</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="chat-composer">
+              <div class="row-wrap" style="margin-bottom:8px">
+                <button type="button" class="chip" data-quick-question="发票怎么开具？">发票怎么开具？</button>
+                <button type="button" class="chip" data-quick-question="帮我查一下工单 #TK-20261218-042 的状态">查询工单状态</button>
+                <button type="button" class="chip" data-quick-question="转人工客服">转人工客服</button>
+              </div>
+              <form id="chat-form" class="input-row">
+                <textarea id="chat-input" placeholder="输入测试问题，例如：退款多久到账？" aria-label="输入测试问题"></textarea>
+                <button type="submit" class="btn btn-primary" style="height:42px"><span data-icon="send"></span>发送</button>
+              </form>
+              <div class="composer-foot">
+                <span>模型回复由 Mock 数据模拟，仅用于原型演示</span>
+                <span class="num">0 / 2000</span>
+              </div>
+            </div>
+          </section>
+
+          <aside class="stack">
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="activity"></span>本次调用</div><span class="badge badge-success">成功</span></div>
+              <div class="panel-body">
+                <dl class="kv" style="grid-template-columns:86px 1fr;font-size:12.5px">
+                  <dt>模型</dt><dd>GPT-4o</dd>
+                  <dt>总延迟</dt><dd class="num">1.32 s</dd>
+                  <dt>首字延迟</dt><dd class="num">420 ms</dd>
+                  <dt>输入 Tokens</dt><dd class="num">1,486</dd>
+                  <dt>输出 Tokens</dt><dd class="num">316</dd>
+                  <dt>预估费用</dt><dd class="num">¥0.021</dd>
+                  <dt>知识库命中</dt><dd>3 个分段</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="git-branch"></span>调试信息</div></div>
+              <div class="panel-body" style="padding-top:8px">
+                <div class="debug-step">
+                  <i class="debug-dot teal"></i>
+                  <div class="debug-main"><div class="debug-title">向量 + 关键词混合检索</div><div class="debug-desc">《客服问答库》命中 3 段，最高相似度 0.92</div></div>
+                  <span class="debug-time">86 ms</span>
+                </div>
+                <div class="debug-step">
+                  <i class="debug-dot"></i>
+                  <div class="debug-main"><div class="debug-title">工具调用 · 工单查询</div><div class="debug-desc">POST /tickets/query · 返回 1 条工单</div></div>
+                  <span class="debug-time">132 ms</span>
+                </div>
+                <div class="debug-step">
+                  <i class="debug-dot"></i>
+                  <div class="debug-main"><div class="debug-title">Prompt 构建</div><div class="debug-desc">客服对话模板 v2.3 + 检索上下文 + 工具结果</div></div>
+                  <span class="debug-time">12 ms</span>
+                </div>
+                <div class="debug-step">
+                  <i class="debug-dot teal"></i>
+                  <div class="debug-main"><div class="debug-title">模型生成</div><div class="debug-desc">GPT-4o · temperature 0.7 · 流式输出完成</div></div>
+                  <span class="debug-time">1,320 ms</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title"><span data-icon="info"></span>测试提示</div></div>
+              <div class="panel-body">
+                <div class="callout"><span data-icon="info"></span><span>测试对话不会计入线上调用统计，但会记录到审计日志，便于追踪配置变更效果。</span></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
